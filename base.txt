@@ -1,0 +1,166 @@
+// БАЗОВЫЕ РАЗДЕЛЫ. Файл подключается ко всем сезонам. Сезонные разделы (файлы из папки sezony) вставляются на месте строки [[Сезон]].
+// Базовые планы на сезон (блок «Планы на сезон»). Если планы не нужны, удалите три строки ниже вместе со строкой «@планы:».
+@планы:
+Намеченное количество постов | ... на сезон
+#Марафонское и #ЖЖ-форматы | ... постов
+По хешмобам | ... хешмобов
+
+>>> ИДЕИ И ИНФОПОВОДЫ, О ЧЕМ НАПИСАТЬ: #МАРАФОНСКИЕ
+Расскажите, что вас подтолкнуло к участию в марафоне?
+Расскажите друзьям о предыдущих марафонских приключениях. Какие ожидания и надежды оправдались, а какие — нет?
+«Для чего мне чек-лист?» Выпишите в посте самые интересные для вас задания и челленджи, которые собираетесь выполнить. 
+О чём вы чаще всего писали в предыдущем марафоне? Какие посты оказались самыми удачными?
+Сделайте пост с подборкой ваших лучших фотографий, опубликованных ранее. Подпишите их: где и что на каждой фотографии.
+Расскажите о ваших планах на новый сезон. Какие задания из чек-листа вы отметили ❤️ и хотите выполнить?
+Расскажите о коллегах по марафону: кто из авторов вам особенно по душе? Какие темы или записи запомнились?
+Расскажите о читателях вашего блога: кто о чём пишет, что знает и умеет, что интересного вы почерпнули из ленты? Поблагодарите читателей за поддержку и внимание к вашему журналу.
+«Марафон сам себя не пробежит». Расскажите на личном опыте, сколько времени занимает ведение ЖЖ, как вы с этим справляетесь и как оптимизируете процесс.
+Поменяйте оформление или обложку своего блога на сезонную и расскажите друзьям, как вы это сделали.
+
+>>> ИДЕИ И ИНФОПОВОДЫ, О ЧЕМ НАПИСАТЬ: #ЖЖ-ФОРМАТЫ
+>> используйте инструменты ЖЖ:
+Опубликуйте опрос на любую тему.
+Опубликуйте пост-список. Например: «10 ...».
+Составьте дайджест.
+Сделайте коллаж.
+Соберите во встроенном приложении Canva открытку к любому событию
+Опубликуйте пост с фильмом, загруженным в альбомы ЖЖ.
+Напишите пост с цитатами, оформленными специальными выносками (в редакторе новой записи)
+Напишите пост с примером полезного кода (и пояснением для чайников, что это)
+Сделайте слайд-шоу (из иллюстраций с подписями) в альбоме ЖЖ и поделитесь этим альбомом в посте.
+Опубликуйте «пост из комментария».
+Опубликуйте статистику, используя любые доступные источники ЖЖ: поисковую страницу, страницы рейтингов, статистику блога и т. д.
+Отправьте новый пост в свой блог по почте.
+Попробуйте старый редактор в режиме HTML - с цветными подзаголовками, таблицами, рамочками и прочими приукрасами ручной работы. 
+Запостите короткую запись с картинкой через мобильное  приложение.
+Напишите длинный обстоятельный пост-лонгрид.
+#раскопайсвоихнетленок, ретропостинг, вторая жизнь старых записей - как бы вы сейчас об этом написали, что добавили, что изменили?
+Запостите фоторассказ, составленный по всем правилам драматургии: зачин, кульминация, развязка.
+Посоветуйтесь о чём-нибудь с читателями своего блога.
+Поблагодарите в своей записи того (или тех), чей пост в ЖЖ оказался для вас полезным.
+Сделайте интервью с кем-либо (или даже — с чем-либо).
+Напишите пост на тему «Один мой день».
+«Мой первый раз с... или в...» или «Первый раз, когда я...».
+Напишите «Открытое письмо» — кому-то известному либо личному знакомому; герою книги или фильма; себе в прошлом; Дед-Морозу, Снегурочке, Мирозданию, общественной организации или даже природному явлению.
+Напишите пост-сравнение: плюсы и минусы того и другого — товара, сервиса, маршрута — чего угодно. Юмористическое сравнение «бегемота с кашалотом» приветствуется.
+Предложите френдам игру, эстафету или блиц-хешмоб.
+Составьте список-угадайку: «10 фактов о себе» (один — неверный).
+Напишите пост в жанре или формате, который никогда ещё не пробовали. Вплоть до 18+ (без фанатизма).
+Объясните что-то, в чём вы хорошо разбираетесь.
+Опубликуйте пошаговую инструкцию на любую тему (шуточное литературное произведение в форме мануала — годится).
+Сгенерируйте видео на основе своего юзерпика.
+Сгенерируйте "гимн своего журнала". 
+Сгенерируйте новый юзерпик, объяснив нейросети значение своего ника. Поделитесь им в блоге.
+
+>>> #САМОУПРАВЛЕНИЕПОСРЕДАМ
+Ссылки на посты по идеям дня "самоуправления"
+
+>>> #пятничныезатеи
+Ссылки на посты по развлекательным заданиям
+
+[[Сезон]]
+
+
+>>> ХЕШМОБЫ 
+>>Природа, животный мир, окружающая среда
+[#цветыпопонедельникам](https://www.livejournal.com/rsearch/?tags=%23%D1%86%D0%B2%D0%B5%D1%82%D1%8B%D0%BF%D0%BE%D0%BF%D0%BE%D0%BD%D0%B5%D0%B4%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B0%D0%BC&searchArea=post)
+[#природнаясреда](https://www.livejournal.com/rsearch/?tags=%23%D0%BF%D1%80%D0%B8%D1%80%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F%D1%81%D1%80%D0%B5%D0%B4%D0%B0&searchArea=post)
+[#птицыпочетвергам](https://www.livejournal.com/rsearch/?tags=%23%D0%BF%D1%82%D0%B8%D1%86%D1%8B%D0%BF%D0%BE%D1%87%D0%B5%D1%82%D0%B2%D0%B5%D1%80%D0%B3%D0%B0%D0%BC&searchArea=post)
+[#рыбныйчетверг](https://www.livejournal.com/rsearch/?tags=%23%D1%80%D1%8B%D0%B1%D0%BD%D1%8B%D0%B9%D1%87%D0%B5%D1%82%D0%B2%D0%B5%D1%80%D0%B3&searchArea=post)
+[#четвероногийчетверг](https://www.livejournal.com/rsearch/?tags=%23%D1%87%D0%B5%D1%82%D0%B2%D0%B5%D1%80%D0%BE%D0%BD%D0%BE%D0%B3%D0%B8%D0%B9%D1%87%D0%B5%D1%82%D0%B2%D0%B5%D1%80%D0%B3&searchArea=post)
+[#пятничныекотики](https://www.livejournal.com/rsearch/?tags=%23%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D1%87%D0%BD%D1%8B%D0%B5%D0%BA%D0%BE%D1%82%D0%B8%D0%BA%D0%B8&searchArea=post)
+[#ачётаковапопятницам](https://www.livejournal.com/rsearch/?tags=%23%D0%B0%D1%87%D1%91%D1%82%D0%B0%D0%BA%D0%BE%D0%B2%D0%B0%D0%BF%D0%BE%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D1%86%D0%B0%D0%BC&searchArea=post)
+[#субботниепёсики](https://www.livejournal.com/rsearch/?tags=%23%D1%81%D1%83%D0%B1%D0%B1%D0%BE%D1%82%D0%BD%D0%B8%D0%B5%D0%BF%D1%91%D1%81%D0%B8%D0%BA%D0%B8&searchArea=post)
+[#субботнеефотодлядуши](https://www.livejournal.com/rsearch/?tags=%23%D1%81%D1%83%D0%B1%D0%B1%D0%BE%D1%82%D0%BD%D0%B5%D0%B5%D1%84%D0%BE%D1%82%D0%BE%D0%B4%D0%BB%D1%8F%D0%B4%D1%83%D1%88%D0%B8&searchArea=post)
+
+>> Города и страны:
+[#жизненнаясреда](https://www.livejournal.com/rsearch/?tags=%23%D0%B6%D0%B8%D0%B7%D0%BD%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%D1%81%D1%80%D0%B5%D0%B4%D0%B0&searchArea=post) (урбанистическое окружение)
+[#поездаистанции](https://www.livejournal.com/rsearch/?tags=%23%D0%BF%D0%BE%D0%B5%D0%B7%D0%B4%D0%B0%D0%B8%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%B8&searchArea=post)
+[#архитектураповторникам](https://www.livejournal.com/rsearch/?tags=%23%D0%B0%D1%80%D1%85%D0%B8%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D0%B0%D0%BF%D0%BE%D0%B2%D1%82%D0%BE%D1%80%D0%BD%D0%B8%D0%BA%D0%B0%D0%BC&searchArea=post)
+[#уличныекофейни](https://www.livejournal.com/rsearch/?tags=%23%D1%83%D0%BB%D0%B8%D1%87%D0%BD%D1%8B%D0%B5%D0%BA%D0%BE%D1%84%D0%B5%D0%B9%D0%BD%D0%B8&searchArea=post)
+[#фонтанывгороде](https://www.livejournal.com/rsearch/?tags=%23%D1%84%D0%BE%D0%BD%D1%82%D0%B0%D0%BD%D1%8B%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B5&searchArea=post)
+[#часы_на_башне](https://www.livejournal.com/rsearch/?tags=%23%D1%87%D0%B0%D1%81%D1%8B_%D0%BD%D0%B0_%D0%B1%D0%B0%D1%88%D0%BD%D0%B5&searchArea=post)
+[#окошки_ставенки](https://www.livejournal.com/rsearch/?tags=%23%D0%BE%D0%BA%D0%BE%D1%88%D0%BA%D0%B8_%D1%81%D1%82%D0%B0%D0%B2%D0%B5%D0%BD%D0%BA%D0%B8&searchArea=post)
+[#лавочки_скамеечки](https://www.livejournal.com/rsearch/?tags=%23%D0%BB%D0%B0%D0%B2%D0%BE%D1%87%D0%BA%D0%B8_%D1%81%D0%BA%D0%B0%D0%BC%D0%B5%D0%B5%D1%87%D0%BA%D0%B8&searchArea=post)
+[#позабытпозаброшен](https://www.livejournal.com/rsearch/?tags=%23%D0%BF%D0%BE%D0%B7%D0%B0%D0%B1%D1%8B%D1%82%D0%BF%D0%BE%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D1%88%D0%B5%D0%BD&searchArea=post) ("abandoned")
+[#городаивеси](https://www.livejournal.com/rsearch/?tags=%23%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B0%D0%B8%D0%B2%D0%B5%D1%81%D0%B8&searchArea=post) (играем вариативно)
+[#городаипесни](https://www.livejournal.com/rsearch/?tags=%23%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B0%D0%B8%D0%BF%D0%B5%D1%81%D0%BD%D0%B8&searchArea=post) (гимны, песни о городах)
+[#я❤️этотгород](https://www.livejournal.com/rsearch/?tags=%23%D1%8F%E2%9D%A4%EF%B8%8F%D1%8D%D1%82%D0%BE%D1%82%D0%B3%D0%BE%D1%80%D0%BE%D0%B4&searchArea=post)(Конструкции c я❤️N-ck)
+[#гербыгородов](https://www.livejournal.com/rsearch/?tags=%23%D0%B3%D0%B5%D1%80%D0%B1%D1%8B%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BE%D0%B2&searchArea=post)
+[#уличноеискусство](https://www.livejournal.com/rsearch/?tags=%23%D1%83%D0%BB%D0%B8%D1%87%D0%BD%D0%BE%D0%B5%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%BE&searchArea=post)(граффити+)
+[#люкогеография](https://www.livejournal.com/rsearch/?tags=%23%D0%BB%D1%8E%D0%BA%D0%BE%D0%B3%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F&searchArea=post) люки на улицах
+[#моимосты](https://www.livejournal.com/rsearch/?tags=%23%D0%BC%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8B&searchArea=post)
+[#моиреки](https://www.livejournal.com/rsearch/?tags=%23%D0%BC%D0%BE%D0%B8%D1%80%D0%B5%D0%BA%D0%B8&searchArea=post)
+[#моиморя](https://www.livejournal.com/rsearch/?tags=%23%D0%BC%D0%BE%D0%B8%D0%BC%D0%BE%D1%80%D1%8F&searchArea=post)
+[#моиводоёмы](https://www.livejournal.com/rsearch/?tags=%23%D0%BC%D0%BE%D0%B8%D0%B2%D0%BE%D0%B4%D0%BE%D1%91%D0%BC%D1%8B&searchArea=post)
+[#фотодня](https://www.livejournal.com/rsearch/?tags=%23%D1%84%D0%BE%D1%82%D0%BE%D0%B4%D0%BD%D1%8F&searchArea=post)
+[#начтопохожиоблака](https://www.livejournal.com/rsearch/?tags=%23%D0%BD%D0%B0%D1%87%D1%82%D0%BE%D0%BF%D0%BE%D1%85%D0%BE%D0%B6%D0%B8%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%B0&searchArea=post)
+[#смотримподноги](https://www.livejournal.com/rsearch/?tags=%23%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B8%D0%BC%D0%BF%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%B8&searchArea=post)
+[#веловоскресенье](https://www.livejournal.com/rsearch/?tags=%23%D0%B2%D0%B5%D0%BB%D0%BE%D0%B2%D0%BE%D1%81%D0%BA%D1%80%D0%B5%D1%81%D0%B5%D0%BD%D1%8C%D0%B5&searchArea=post)
+[#иопогоде](https://www.livejournal.com/rsearch/?tags=%23%D0%B8%D0%BE%D0%BF%D0%BE%D0%B3%D0%BE%D0%B4%D0%B5&searchArea=post)
+[#туры_экскурсии](https://www.livejournal.com/rsearch/?tags=%23%D1%82%D1%83%D1%80%D1%8B_%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8&searchArea=post)
+[#10точекнакарте](https://www.livejournal.com/rsearch/?tags=%2310%D1%82%D0%BE%D1%87%D0%B5%D0%BA%D0%BD%D0%B0%D0%BA%D0%B0%D1%80%D1%82%D0%B5&searchArea=post)  — путешествия, о местах, в которых вы побывали или куда мечтаете попасть.
+[#10прогулок](https://www.livejournal.com/rsearch/?tags=%2310%D0%BF%D1%80%D0%BE%D0%B3%D1%83%D0%BB%D0%BE%D0%BA&searchArea=post)
+
+>>Культура и искусства
+[#танцыпосредам](https://www.livejournal.com/rsearch/?tags=%23%D1%82%D0%B0%D0%BD%D1%86%D1%8B%D0%BF%D0%BE%D1%81%D1%80%D0%B5%D0%B4%D0%B0%D0%BC&searchArea=post)
+[#культурнаясреда](https://www.livejournal.com/rsearch/?tags=%23%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D0%BD%D0%B0%D1%8F%D1%81%D1%80%D0%B5%D0%B4%D0%B0&searchArea=post) (во всех смыслах). Новый тег с подразделами по желанию:
+[#муз_альбом](https://www.livejournal.com/rsearch/?tags=%23%D0%BC%D1%83%D0%B7_%D0%B0%D0%BB%D1%8C%D0%B1%D0%BE%D0%BC&searchArea=post) все музыкальные жанры. Аудио/видео, обзоры, рассказы о музыке
+[#живаямузыка](https://www.livejournal.com/rsearch/?tags=%23%D0%B6%D0%B8%D0%B2%D0%B0%D1%8F%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0&searchArea=post) собственное исполнение/отчет с концерта 
+[#кругчтения](https://www.livejournal.com/rsearch/?tags=%23%D0%BA%D1%80%D1%83%D0%B3%D1%87%D1%82%D0%B5%D0%BD%D0%B8%D1%8F&searchArea=post) "настольная книга", "сейчас читаю", рецензии-рекомендации 
+[#актуальнаяцитата](https://www.livejournal.com/rsearch/?tags=%23%D0%B0%D0%BA%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%D1%86%D0%B8%D1%82%D0%B0%D1%82%D0%B0&searchArea=post) включая видео-цитаты и изображения с высказыванием 
+[#стихи_для_друга](https://www.livejournal.com/rsearch/?tags=%23%D1%81%D1%82%D0%B8%D1%85%D0%B8_%D0%B4%D0%BB%D1%8F_%D0%B4%D1%80%D1%83%D0%B3%D0%B0&searchArea=post) (эстафета)
+[#окинофильмах](https://www.livejournal.com/rsearch/?tags=%23%D0%BE%D0%BA%D0%B8%D0%BD%D0%BE%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%D0%B0%D1%85&searchArea=post) о просмотренном, рецензии, подборки 
+[#видеоканалы](https://www.livejournal.com/rsearch/?tags=%23%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D1%8B&searchArea=post) интересные авторы, ведущие, понравившиеся передачи 
+[#смотримсериалы](https://www.livejournal.com/rsearch/?tags=%23%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B8%D0%BC%D1%81%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B&searchArea=post) обзоры, советы что посмотреть 
+[#насцене](https://www.livejournal.com/rsearch/?tags=%23%D0%BD%D0%B0%D1%81%D1%86%D0%B5%D0%BD%D0%B5&searchArea=post) Спектакли, концерты, выступления, шоу, представления на открытых площадках и на арене
+[#ярмаркифестивали](https://www.livejournal.com/rsearch/?tags=%23%D1%8F%D1%80%D0%BC%D0%B0%D1%80%D0%BA%D0%B8%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B8&searchArea=post) приглашения на свои мероприятия; рассказы о посещенных
+[#музеивыставки](https://www.livejournal.com/rsearch/?tags=%23%D0%BC%D1%83%D0%B7%D0%B5%D0%B8%D0%B2%D1%8B%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B8&searchArea=post) Обзоры, отчеты, приглашения 
+[#картиныихудожники](https://www.livejournal.com/rsearch/?tags=%23%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D1%8B%D0%B8%D1%85%D1%83%D0%B4%D0%BE%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8&searchArea=post) Все жанры изо 
+[#карандашами_и_красками](https://www.livejournal.com/rsearch/?tags=%23%D0%BA%D0%B0%D1%80%D0%B0%D0%BD%D0%B4%D0%B0%D1%88%D0%B0%D0%BC%D0%B8_%D0%B8_%D0%BA%D1%80%D0%B0%D1%81%D0%BA%D0%B0%D0%BC%D0%B8&searchArea=post) Свои вещи. (ps: "по номерам", раскраски по фото, вышивка, декупаж etc. - в раздел DIY, рукоделия)
+[#цветформалиния](https://www.livejournal.com/rsearch/?tags=%23%D1%86%D0%B2%D0%B5%D1%82%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D0%BB%D0%B8%D0%BD%D0%B8%D1%8F&searchArea=post)
+[#нейрографика](https://www.livejournal.com/rsearch/?tags=%23%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0&searchArea=post)
+[#рукодельныйчетверг](https://www.livejournal.com/rsearch/?tags=%23%D1%80%D1%83%D0%BA%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%D1%87%D0%B5%D1%82%D0%B2%D0%B5%D1%80%D0%B3&searchArea=post) DIY, поделки.
+
+>>Спортивный канал:
+[#спорт🏃🏼](https://www.livejournal.com/rsearch/?tags=%23%D1%81%D0%BF%D0%BE%D1%80%D1%82%F0%9F%8F%83%F0%9F%8F%BC&searchArea=post) (профессиональный)
+[#физкультпривет](https://www.livejournal.com/rsearch/?tags=%23%D1%84%D0%B8%D0%B7%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D0%BF%D1%80%D0%B8%D0%B2%D0%B5%D1%82&searchArea=post) любительский, включая утреннюю зарядку
+[#смотримстрибун](https://www.livejournal.com/rsearch/?q=%23%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B8%D0%BC%D1%81%D1%82%D1%80%D0%B8%D0%B1%D1%83%D0%BD&sort=_score&searchArea=post)
+
+>> По жанрам:
+[#прошколу](https://www.livejournal.com/rsearch/?tags=%23%D0%BF%D1%80%D0%BE%D1%88%D0%BA%D0%BE%D0%BB%D1%83&searchArea=post)
+[#назасыпку](https://www.livejournal.com/rsearch/?tags=%23%D0%BD%D0%B0%D0%B7%D0%B0%D1%81%D1%8B%D0%BF%D0%BA%D1%83&searchArea=post) (задачи; загадки)
+[#нейропрактика](https://www.livejournal.com/rsearch/?tags=%23%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BF%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D0%B0&searchArea=post) (проекты, вопросы к ИИ)
+[#спросиИИ](https://www.livejournal.com/rsearch/?tags=%23%D1%81%D0%BF%D1%80%D0%BE%D1%81%D0%B8%D0%98%D0%98&searchArea=post)
+[#данетки](https://www.livejournal.com/rsearch/?tags=%23%D0%B4%D0%B0%D0%BD%D0%B5%D1%82%D0%BA%D0%B8&searchArea=post)
+
+>>Кулинария, дом и сад
+[#фоторецепт](https://www.livejournal.com/rsearch/?tags=%23%D1%84%D0%BE%D1%82%D0%BE%D1%80%D0%B5%D1%86%D0%B5%D0%BF%D1%82&searchArea=post) (пошаговый)
+[#покажисвойзавтрак](https://www.livejournal.com/rsearch/?tags=%23%D0%BF%D0%BE%D0%BA%D0%B0%D0%B6%D0%B8%D1%81%D0%B2%D0%BE%D0%B9%D0%B7%D0%B0%D0%B2%D1%82%D1%80%D0%B0%D0%BA&searchArea=post)(лытдыбр; фото блюда) [#покажисвойужин](https://www.livejournal.com/rsearch/?tags=%23%D0%BF%D0%BE%D0%BA%D0%B0%D0%B6%D0%B8%D1%81%D0%B2%D0%BE%D0%B9%D1%83%D0%B6%D0%B8%D0%BD&searchArea=post)(лытдыбр; фото блюда)
+[#вкусныйсувенир](https://www.livejournal.com/rsearch/?tags=%23%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D1%8B%D0%B9%D1%81%D1%83%D0%B2%D0%B5%D0%BD%D0%B8%D1%80&searchArea=post)
+[#моячашкакружка](https://www.livejournal.com/rsearch/?tags=%23%D0%BC%D0%BE%D1%8F%D1%87%D0%B0%D1%88%D0%BA%D0%B0%D0%BA%D1%80%D1%83%D0%B6%D0%BA%D0%B0&searchArea=post) (любимая; привычная; памятная)
+[#моизаготовки](https://www.livejournal.com/rsearch/?q=%23%D0%BC%D0%BE%D0%B8%D0%B7%D0%B0%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B8&sort=_score&searchArea=post)
+[#расскажитепропокупку](https://www.livejournal.com/rsearch/?tags=%23%D0%BF%D1%80%D0%BE%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D1%83&searchArea=post)
+[#проверенонасебе](https://www.livejournal.com/rsearch/?tags=%23%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D0%BD%D0%B0%D1%81%D0%B5%D0%B1%D0%B5&searchArea=post) (советы из личного опыта)
+[#восадуиогороде](https://www.livejournal.com/rsearch/?q=%23%D0%B2%D0%BE%D1%81%D0%B0%D0%B4%D1%83%D0%B8%D0%BE%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B5&sort=_score&searchArea=post)
+[#УЮТиДизайн](https://www.livejournal.com/rsearch/?q=%D0%A3%D0%AE%D0%A2%D0%B8%D0%94%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD&sort=_score&searchArea=post)
+
+>>Под настроение:
+[#трихорошихсобытия](https://www.livejournal.com/rsearch/?tags=%23%D1%82%D1%80%D0%B8%D1%85%D0%BE%D1%80%D0%BE%D1%88%D0%B8%D1%85%D1%81%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D1%8F&searchArea=post)
+[#мойтоп](https://www.livejournal.com/rsearch/?tags=%D0%BC%D0%BE%D0%B9%D1%82%D0%BE%D0%BF&searchArea=post) (то, что называлось "в мемориз")
+[#яскучаюпо](https://www.livejournal.com/rsearch/?tags=%23%D1%8F%D1%81%D0%BA%D1%83%D1%87%D0%B0%D1%8E%D0%BF%D0%BE&searchArea=post) (кому-либо, чему-либо)
+[#чётаржу!](https://www.livejournal.com/rsearch/?tags=%23%D1%87%D1%91%D1%82%D0%B0%D1%80%D0%B6%D1%83!&searchArea=post)
+
+>>Челленджи "на 10 раз"
+[#10лытдыбров](https://www.livejournal.com/rsearch/?tags=%2310%D0%BB%D1%8B%D1%82%D0%B4%D1%8B%D0%B1%D1%80%D0%BE%D0%B2&searchArea=post) — классика ЖЖ: истории о том, как проходит день. (Учеба, достижения, повседневная жизнь, дом, семья, быт, рабочие моменты и дорожные истории - все что угодно из личного)
+[#10фактов](https://www.livejournal.com/rsearch/?tags=%2310%D1%84%D0%B0%D0%BA%D1%82%D0%BE%D0%B2&searchArea=post)  — об интересных фактах. Научпоп, "это интересно".
+[#10неупущенных](https://www.livejournal.com/rsearch/?tags=%2310%D0%BD%D0%B5%D1%83%D0%BF%D1%83%D1%89%D0%B5%D0%BD%D0%BD%D1%8B%D1%85&searchArea=post)  — о том, о чём вы не рассказали в своё время и хотите восполнить.
+[#10мероприятий](https://www.livejournal.com/rsearch/?tags=%2310%D0%BC%D0%B5%D1%80%D0%BE%D0%BF%D1%80%D0%B8%D1%8F%D1%82%D0%B8%D0%B9&searchArea=post)
+[#10зарисовок](https://www.livejournal.com/rsearch/?tags=%2310%D0%B7%D0%B0%D1%80%D0%B8%D1%81%D0%BE%D0%B2%D0%BE%D0%BA&searchArea=post)(в самом широком понимании)
+[#10прогулок](https://www.livejournal.com/rsearch/?tags=%2310%D0%BF%D1%80%D0%BE%D0%B3%D1%83%D0%BB%D0%BE%D0%BA&searchArea=post)
+[#10путевых](https://www.livejournal.com/rsearch/?q=%2310%D0%BF%D1%83%D1%82%D0%B5%D0%B2%D1%8B%D1%85&sort=_score&searchArea=post)
+[#10результатов](https://www.livejournal.com/rsearch/?tags=%2310%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D0%BE%D0%B2&searchArea=post)
+[#10историй](https://www.livejournal.com/rsearch/?q=%2310%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D0%B9&sort=_score&searchArea=post)
+[#10рассказов](https://www.livejournal.com/rsearch/?q=%2310%D1%80%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B7%D0%BE%D0%B2&sort=_score&searchArea=post)
+[#10открыток](https://www.livejournal.com/rsearch/?q=%2310%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%BE%D0%BA&sort=_score&searchArea=post)
+[#10днейпроекта](https://www.livejournal.com/rsearch/?tags=%2310%D0%B4%D0%BD%D0%B5%D0%B9%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0&searchArea=post)— вы сами решаете, о чём будете писать каждый день. **Первым постом вы должны описать проект!**

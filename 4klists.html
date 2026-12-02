@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чек-лист</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root{
+     --text-scale:1.40;
+    --paper:#F2F6FA; --paper-2:#E6EDF5; --ink:#1E2B3A; --ink-soft:#5A6B7D;
+    --forest:#26466E; --forest-2:#3F6A9A; --amber:#3C8FB0; --amber-soft:#DCEBF6; /* имена прежние (forest/amber), цвета теперь холодные: тёмно-синий и ледяной голубой */
+    --coral:#B24A5E; --line:#C8D6E4; --card:#FBFDFF; --card2:#FDFEFF; --coral-bg:#F9E7EB; --coral-bg2:#F2D3DA; --radius:10px;
+    --font-display: Segoe UI Variable, Roboto, Arial, sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    --font-mono: 'Courier New', Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--font-body); line-height:1.5; padding-bottom:90px; }
+  h1,h2,h3{font-family:var(--font-display); margin:0; color:var(--forest);}
+  .mono{font-family:var(--font-mono);}
+  header.top{ padding:22px 24px 16px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  header.top h1{font-size:calc(26px * var(--text-scale)); font-weight:700;}
+  header.top .sub{color:var(--ink-soft); font-size:calc(13px * var(--text-scale)); margin-top:2px;}
+  .iobar{display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
+  button.ghost{ border:1px solid var(--line); background:transparent; color:var(--ink-soft); padding:7px 12px; border-radius:8px; font-size:calc(12px * var(--text-scale)); cursor:pointer; font-family:var(--font-body); }
+  button.ghost:hover{border-color:var(--forest); color:var(--forest);}
+  button.ghost:disabled{opacity:.5; cursor:default;}
+  main{max-width:1300px; margin:0 auto; padding:20px 24px;}
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; margin-bottom:18px; }
+  .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+  input[type=text], input[type=number]{ font-family:var(--font-body); font-size:calc(14px * var(--text-scale)); padding:8px 10px; border:1px solid var(--line); border-radius:7px; background:#fff; color:var(--ink); }
+  .cat-header{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;}
+  .cat-header h3{font-size:calc(18px * var(--text-scale));}
+  .task-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px 16px;}
+  @media (max-width:640px){.task-grid{grid-template-columns:1fr;}}
+   .task-card{ border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--card2); }
+   .task-card.done{background:var(--amber-soft); border-color:var(--amber);}
+   .task-card-inner{display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:10px; align-items:start;}
+   .task-card label{display:flex; gap:8px; align-items:flex-start; cursor:pointer; font-size:calc(14px * var(--text-scale)); min-width:0;}
+   .task-card label span{white-space:pre-line;}
+   .task-card input[type=checkbox]{margin-top:4px; width:18px; height:18px; accent-color:var(--forest); flex:none;}
+   .task-card .task-marks{grid-column:2; grid-row:1; display:flex; flex-direction:column; gap:5px; margin:0;}
+   .task-card .links{grid-column:1 / -1; margin:8px 0 0 26px; display:flex; flex-direction:column; gap:6px;}
+  .link-field{display:flex; flex-direction:column; gap:2px;}
+  .link-row{display:flex; align-items:center; gap:6px;}
+  .link-num{color:var(--ink-soft); font-weight:700; font-size:calc(12px * var(--text-scale)); flex:none; min-width:1.6em; text-align:right;}
+  .link-row input{flex:1; min-width:0;}
+  .links input{font-size:calc(12px * var(--text-scale)); padding:6px 8px;}
+  .links input.link-bad{border-color:var(--coral); background:var(--coral-bg);}
+  .link-warn{font-size:calc(11px * var(--text-scale)); color:var(--coral);}
+  .quotas{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; margin-bottom:6px;}
+  .quota{border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--card2);}
+  .quota .label{font-size:calc(13px * var(--text-scale)); color:var(--ink-soft); margin-bottom:6px;}
+  .quota .set{display:flex; align-items:center; gap:8px;}
+  .quota input[type=number]{width:70px;}
+  footer.progress{ position:fixed; bottom:0; left:0; right:0; background:var(--card); border-top:1px solid var(--line); padding:10px 24px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .bar-wrap{flex:1; min-width:200px; height:10px; background:var(--paper-2); border-radius:999px; overflow:hidden;}
+  .bar-fill{height:100%; background:var(--amber); transition:width .3s;}
+  .progress-num{font-family:var(--font-mono); font-weight:700; color:var(--forest); white-space:nowrap;}
+  .hint{color:var(--ink-soft); font-size:calc(12px * var(--text-scale)); margin-top:6px;}
+  .empty{color:var(--ink-soft); font-style:italic; font-size:calc(14px * var(--text-scale));}
+  #fileInputFull{display:none;}
+
+  main a, .cat-desc a{ color:var(--forest); text-decoration:none; border-bottom:1px solid var(--amber); padding-bottom:1px; }
+  main a:hover, .cat-desc a:hover{ color:var(--amber-2,var(--amber)); border-bottom-color:var(--forest); }
+  a.tag-link{ display:inline-block; ; color:var(--forest); font-weight: 600; border:1px solid var(--amber); border-radius:999px; padding:1px 10px 2px; font-size:1.2em; border-bottom:none; text-decoration:none; }
+  a.tag-link:hover{ background:var(--forest); color:var(--paper); border-color:var(--forest); }
+
+  #coverImageWrap{ max-width:1300px; margin:0 auto 18px; padding:0 24px; }
+  #coverImageWrap img{ width:100%; display:block; border-radius:var(--radius); border:1px solid var(--line); }
+
+  .cat-desc{ font-size:calc(18px * var(--text-scale)); font-weight: 700; color:var(--ink-soft); border-radius:8px; padding:6px 10px; margin-bottom:8px; white-space:pre-line; }
+
+  .cat-toggle{ background:transparent; border:1px solid var(--line); color:var(--ink-soft); width:26px; height:26px; border-radius:6px; cursor:pointer; font-size:12px; margin-right:8px; transition:transform .15s; flex:none; }
+  .cat-toggle:hover{ border-color:var(--forest); color:var(--forest); }
+  .card.collapsed .cat-body{ display:none; }
+  .collapse-toolbar{ display:flex; justify-content:flex-end; gap:8px; margin:2px 0 10px; }
+
+  .mark-btn{ border:1px solid var(--line); background:#fff; color:var(--ink-soft); width:30px; height:30px; border-radius:6px; cursor:pointer; font-size:calc(13px * var(--text-scale)); line-height:1; display:flex; align-items:center; justify-content:center; padding:0; }
+  .mark-btn:hover{ border-color:var(--forest); color:var(--forest); }
+  .mark-btn.on{ background:var(--amber-soft); border-color:var(--amber); color:var(--amber); }
+  .mark-btn.on[data-mark*="|liked"]{ background:var(--coral-bg2); border-color:var(--coral); color:var(--coral); }
+
+  .typo-strip{ max-width:1300px; margin:0 auto 24px; padding:0 24px; }
+  .typo-row{ display:flex; align-items:center; gap:10px; background:var(--paper-2); border:1px solid var(--line); border-radius:999px; padding:10px 16px; }
+  .typo-row .typo-label{ color:var(--ink-soft); font-size:calc(12px * var(--text-scale)); white-space:nowrap; }
+  .typo-row a.ghost{ text-decoration:none; }
+  .task-num{ color:var(--ink-soft); font-weight:700; }
+  #celebrateLayer{position:fixed; inset:0; pointer-events:none; z-index:9999; overflow:hidden;}
+  .celebrate-msg{
+    position:fixed; top:16%; left:50%; transform:translate(-50%,-40px) scale(.8);
+    background:var(--forest); color:var(--paper); font-family:var(--font-display);
+    font-weight:700; font-size:calc(18px * var(--text-scale)); padding:14px 26px;
+    border-radius:999px; box-shadow:0 8px 24px rgba(0,0,0,.25); text-align:center;
+    opacity:0; animation:celebrateMsg 2.6s ease forwards; max-width:80vw;
+  }
+  @keyframes celebrateMsg{
+    0%{opacity:0; transform:translate(-50%,-40px) scale(.8);}
+    12%{opacity:1; transform:translate(-50%,0) scale(1);}
+    80%{opacity:1;}
+    100%{opacity:0; transform:translate(-50%,-10px) scale(.95);}
+  }
+  .celebrate-particle{
+    position:fixed; top:-40px; font-size:calc(22px * var(--text-scale));
+    animation-name:celebrateFall; animation-timing-function:ease-in; animation-fill-mode:forwards;
+  }
+  @keyframes celebrateFall{
+    0%{ transform:translateY(0) rotate(0deg); opacity:1; }
+    100%{ transform:translateY(100vh) rotate(360deg); opacity:0; }
+  }  .faq-link{
+    color:var(--forest); font-family:var(--font-display); font-weight:700;
+    font-size:calc(15px * var(--text-scale)); text-decoration:none;
+    border-bottom:2px solid var(--amber); padding-bottom:1px; margin-right:6px;
+  }
+  .faq-link:hover{ color:var(--amber); border-bottom-color:var(--forest); }
+.page-links{ margin:26px 0 8px; text-align:center; }
+  .page-links a{ color:var(--forest); font-weight:700; font-size:18px; text-decoration:none; border-bottom:2px solid var(--amber); padding-bottom:2px; }
+  .page-links a:hover{ color:var(--forest-2); }
+
+  .sub-head{ grid-column:1/-1; margin:14px 2px 2px; padding:4px 4px 6px; font-weight:700; font-family:var(--font-display); color:var(--forest); border-bottom:2px solid var(--amber); }
+  .topnav{ max-width:1300px; margin:0 auto; padding:12px 24px 0; display:flex; gap:22px; align-items:center; flex-wrap:wrap; }
+  .topnav .faq-link{ margin-right:0; }
+  .seasons{ position:relative; }
+  .seasons summary{ cursor:pointer; list-style:none; color:var(--forest); font-family:var(--font-display); font-weight:700; font-size:calc(15px * var(--text-scale)); border-bottom:2px solid var(--amber); padding-bottom:1px; }
+  .seasons summary::-webkit-details-marker{ display:none; }
+  .seasons-list{ position:absolute; z-index:30; top:30px; left:0; min-width:210px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:8px; box-shadow:0 10px 28px rgba(0,0,0,.14); display:flex; flex-direction:column; }
+  .seasons-list a{ padding:7px 10px; border-radius:8px; color:var(--forest); text-decoration:none; font-weight:600; }
+  .seasons-list a:hover{ background:var(--amber-soft); }
+  .seasons-list a.cur{ background:var(--paper-2); cursor:default; }
+  #loading{ max-width:760px; margin:40px auto; padding:18px 22px; border:1px solid var(--line); border-radius:14px; background:var(--card); color:var(--ink); }
+  #loading b{ color:var(--forest); }
+  body.loading header.top, body.loading main, body.loading footer.progress, body.loading #coverImageWrap, body.loading #announceBlock{ display:none; }
+  body:not(.loading) #loading{ display:none; }
+</style>
+<link id="themeLink" rel="stylesheet" href="themes/zima.css">
+</head>
+<body class="loading">
+<nav class="topnav">
+  <a href="./" class="faq-link">🦊 ЧаВО и правила</a>
+  <details class="seasons" id="seasonsMenu" hidden><summary>🦊 Сезоны ▾</summary><div class="seasons-list" id="seasonsList"></div></details>
+</nav>
+<div id="loading">Загружаем чек-лист…</div>
+
+<header class="top">
+  <div>
+    <h1 id="marathonTitle">🦊 Чек-лист от Чек-Лися </h1>
+    <div class="sub">Органайзер для марафонских хешмобов и челленджей</div>
+  </div>
+  <div class="iobar">
+    <button class="ghost" id="exportFull">⇧ сохранить</button>
+    <button class="ghost" id="importFullBtn">⇩ восстановить</button>
+    <button class="ghost" id="resetAllBtn" style="border-color:var(--coral); color:var(--coral);">✕ сбросить всё</button>
+    <input type="file" id="fileInputFull" accept=".json">
+  </div>
+</header>
+
+<div id="announceBlock" style="width:100%; box-sizing:border-box;">
+  <!-- ЗДЕСЬ МОЖНО ВСТАВИТЬ СВОЙ HTML-БЛОК ВО ВСЮ ШИРИНУ СТРАНИЦЫ.
+       Контейнер уже растянут на 100% ширины — просто пишите внутри
+       обычные теги (p, img, table и т.п.).
+       Пусто — ничего не отображается. -->
+</div>
+
+
+<div id="coverImageWrap" style="display:none;"><img id="coverImageImg" alt=""></div>
+
+<main>
+  <div class="card" id="syncCard">
+    <div class="row">
+      <div>
+        <label class="hint" style="display:block;">Ник (имя пользователя)</label>
+        <input type="text" id="nickInput" style="width:220px;">
+      </div>
+    </div>
+  </div>
+  <!-- Статистика считается локально, из сохранённых в браузере данных. -->
+  <div class="card" id="statsCard" >
+    <h3 style="margin-bottom:10px;">Статистика</h3>
+    <div id="statsList" class="hint">—</div>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:10px;">Планы на сезон 10 | 30 | 60 | 90</h3>
+    <div class="quotas" id="quotasList"></div>
+  </div>
+  <div class="collapse-toolbar">
+    <button class="ghost" id="collapseAllBtn">▸ свернуть все</button>
+    <button class="ghost" id="expandAllBtn">▾ развернуть все</button>
+  </div>
+  <div id="categoriesView"></div>
+  <div class="page-links"><a id="calendarLink" href="#">📅 Календарь</a></div>
+</main>
+
+<footer class="progress">
+  <span class="progress-num" id="progressLabel">0 / 0</span>
+  <div class="bar-wrap"><div class="bar-fill" id="progressBarFill" style="width:0%"></div></div>
+  <span class="hint" id="progressPct">0%</span>
+</footer>
+
+<script>
+/* ---- разбор текстовых файлов (общий для чек-листа и страницы проверки) ---- */
+const SEASONS={vesna:{name:'Весна',order:1},leto:{name:'Лето',order:2},osen:{name:'Осень',order:3},zima:{name:'Зима',order:4}};
+const SEASON_ALIAS={'весна':'vesna','лето':'leto','осень':'osen','зима':'zima','spring':'vesna','summer':'leto','autumn':'osen','fall':'osen','winter':'zima'};
+function parseSeasonId(x){
+  const m=/^\s*([A-Za-zА-Яа-яЁё]+)[-_ ](\d{4})\s*$/.exec(String(x||''));
+  if(!m)return null;
+  const w=m[1].toLowerCase(),code=SEASONS[w]?w:SEASON_ALIAS[w];
+  return code?{code:code,year:+m[2],id:code+'-'+m[2],label:SEASONS[code].name+' '+m[2],sort:+m[2]*10+SEASONS[code].order}:null;
+}
+const MARK_SEASON=/^[ \t]*\[\[\s*СЕЗОН\s*\]\][ \t]*$/im;
+const MARK_TAIL=/^[ \t]*\[\[\s*В\s*КОНЕЦ\s*\]\][ \t]*$/im;
+function hid(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+/* Разбор одного куска текста: настройки (@…), планы, разделы (>>>), пояснения и подзаголовки (>>), задания.
+   Задание: строка; несколько строк — со знаком \ в конце каждой, либо всё задание в квадратных скобках [ … ]. */
+function parseSource(txt){
+  const notes=[],meta={},quotas=[],cats=[];
+  const lines=String(txt||'').replace(/^\uFEFF/,'').split(/\r?\n/);
+  let cur=null,buf=null,bufStart=0,inPlans=false,bb=null,bbStart=0;
+  const newCat=(name,ln)=>{const c={name:name,desc:'',tasks:[],ln:ln,dl:[],sections:[]};cats.push(c);return c};
+  const addTask=(text,ln)=>{const t=String(text).trim();if(!t)return;if(!cur)cur=newCat('Без названия',ln);cur.tasks.push({text:t,ln:ln})};
+  const flush=()=>{
+    if(buf&&buf.length){
+      notes.push({ln:bufStart,msg:'многострочное задание не закончено: строка заканчивается на «\\», а дальше нет продолжения'});
+      addTask(buf.join('\n'),bufStart);
+    }
+    buf=null;
+  };
+  const dropBracket=(ln)=>{ // скобка не закрыта: сохраняем текст как есть и предупреждаем
+    if(!bb)return;
+    notes.push({ln:bbStart,msg:'задание в квадратных скобках не закрыто: в конце нет «]» (текст сохранён как есть)'});
+    addTask('['+bb.join('\n'),bbStart);bb=null;
+  };
+  const link=(key,val,ln)=>{
+    if(!val)return;
+    if(/^https:\/\/\S+$/i.test(val))meta[key]=val;
+    else notes.push({ln:ln,msg:'нужна ссылка вида https://… (иначе она будет пропущена)'});
+  };
+  lines.forEach((raw,i)=>{
+    const ln=i+1,line=raw.trim();
+    if(line.startsWith('//'))return;
+    if(bb){
+      if(!line||line.startsWith('@')||line.startsWith('>>'))dropBracket(ln);
+      else{bb.push(line);if(line.endsWith(']')){const t=bb.join('\n');bb=null;addTask(t.slice(0,-1),bbStart)}return}
+    }
+    if(!line){flush();return}
+    if(line.startsWith('@')){
+      flush();
+      const m=/^@\s*([^:：]+)[:：]\s*(.*)$/.exec(line);
+      if(!m){notes.push({ln:ln,msg:'строка начинается с «@», но после названия нет двоеточия'});return}
+      const key=m[1].trim().toLowerCase(),val=m[2].trim();
+      inPlans=false;
+      if(key==='название'||key==='title')meta.title=val;
+      else if(key==='обложка'||key==='cover')link('cover',val,ln);
+      else if(key==='календарь'||key==='calendar')link('calendar',val,ln);
+      else if(key==='планы'||key==='квоты'||key==='plans')inPlans=true;
+      else notes.push({ln:ln,msg:'неизвестная настройка «@'+m[1].trim()+'» (понимаю: @название, @обложка, @календарь, @планы)'});
+      return;
+    }
+    if(line.startsWith('>>>')){
+      flush();inPlans=false;
+      const name=line.replace(/^>>>\s*/,'').trim();
+      if(!name){notes.push({ln:ln,msg:'«>>>» без названия раздела'});return}
+      cur=cats.find(c=>c.name.toLowerCase()===name.toLowerCase())||newCat(name,ln);
+      return;
+    }
+    if(line.startsWith('>>')){
+      flush();inPlans=false;
+      if(!cur){cur=newCat('Без названия',ln);notes.push({ln:ln,msg:'пояснение стоит до первой строки «>>> Название раздела»'})}
+      cur.dl.push({text:line.replace(/^>>\s*/,''),at:cur.tasks.length});
+      return;
+    }
+    if(inPlans){
+      const p=line.split('|'),label=p[0].trim();
+      if(label)quotas.push({label:label,unit:(p[1]||'').trim()||'... постов'});
+      return;
+    }
+    if(!cur){cur=newCat('Без названия',ln);notes.push({ln:ln,msg:'задание стоит до первой строки «>>> Название раздела», оно попало в раздел «Без названия»'})}
+    // задание в квадратных скобках (но не ссылка вида [текст](адрес))
+    if(!buf&&line.startsWith('[')&&!/^\[[^\]]*\]\(/.test(line)){
+      if(line.endsWith(']'))addTask(line.slice(1,-1),ln);
+      else{bb=[line.slice(1)];bbStart=ln}
+      return;
+    }
+    if(line.endsWith('\\')){
+      if(!buf){buf=[];bufStart=ln}
+      buf.push(line.slice(0,-1).trim());
+    }else{
+      if(!buf){buf=[];bufStart=ln}
+      buf.push(line);
+      const t=buf.join('\n');buf=null;
+      addTask(t,bufStart);
+    }
+  });
+  dropBracket(lines.length);
+  flush();
+  cats.forEach(c=>{
+    // строки «>>»: если после них в разделе есть задания, это подзаголовки внутри раздела; иначе пояснение к разделу
+    const sub=c.dl.some(d=>d.at>0);
+    if(sub)c.sections=c.dl.filter(d=>d.at<c.tasks.length).map(d=>({at:d.at,title:d.text}));
+    else c.desc=c.dl.map(d=>d.text).join('\n');
+    if(!c.tasks.length)notes.push({ln:c.ln,msg:'раздел «'+c.name+'» пустой (в нём нет заданий)'});
+    const seen={};
+    c.tasks.forEach(t=>{const k=t.text.toLowerCase();if(seen[k])notes.push({ln:t.ln,msg:'задание повторяется в разделе «'+c.name+'»: «'+t.text.slice(0,50)+'…»'});seen[k]=1});
+  });
+  return {meta:meta,quotas:quotas,cats:cats,notes:notes};
+}
+/* Склейка: база (до [[СЕЗОН]]) + сезонные разделы + база (после) + хвост сезона ([[В КОНЕЦ]]). */
+function buildTemplate(baseText,seasonText,season){
+  const bp=String(baseText||'').split(MARK_SEASON),sp=String(seasonText||'').split(MARK_TAIL);
+  const bpre=parseSource(bp[0]),bpost=parseSource(bp.slice(1).join('\n')),smid=parseSource(sp[0]),stail=parseSource(sp.slice(1).join('\n'));
+  const used={},uniq=(base)=>{let id=base,n=1;while(used[id]){n++;id=base+'_'+n}used[id]=1;return id};
+  const cats=[].concat(bpre.cats,smid.cats,bpost.cats,stail.cats).map(c=>({
+    id:uniq('c'+hid(c.name)),name:c.name,desc:c.desc,sections:c.sections,
+    tasks:c.tasks.map(t=>({id:uniq('t'+hid(c.name+'\n'+t.text)),text:t.text}))
+  }));
+  const quotas=[].concat(bpre.quotas,bpost.quotas,smid.quotas,stail.quotas).map(q=>({id:uniq('q'+hid(q.label)),label:q.label,unit:q.unit}));
+  const meta=Object.assign({},stail.meta,smid.meta);
+  return {
+    title:meta.title||('Чек-лист: '+(season?season.label:'сезон')),
+    coverImage:meta.cover||'',calendar:meta.calendar||'',quotas:quotas,categories:cats,
+    notes:{base:bpre.notes.concat(bpost.notes),season:smid.notes.concat(stail.notes)}
+  };
+}
+
+/* ===== Загрузчик: находит сезоны, подтягивает base.txt и файл сезона, подключает тему и запускает чек-лист ===== */
+const FIRST_YEAR = 2024; // с какого года искать файлы сезонов для меню (при необходимости уменьшите)
+(async()=>{
+  if(document.readyState==='loading') await new Promise(r=>document.addEventListener('DOMContentLoaded',r));
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const problem = html => { $('loading').innerHTML = html; };
+  if(location.protocol === 'file:'){
+    problem('<b>Страница открыта как файл с компьютера.</b><br>Чтобы чек-лист подхватил тексты заданий, откройте его по адресу сайта (GitHub Pages). Проверить свой текст без сайта можно на странице <a href="proverka.html">proverka.html</a>.');
+    return;
+  }
+  const getText = async (url, cacheKey) => {
+    try{
+      const r = await fetch(url, {cache:'no-cache'});
+      if(!r.ok) throw new Error(r.status);
+      const t = new TextDecoder('utf-8').decode(await r.arrayBuffer());
+      try{ localStorage.setItem(cacheKey, t); }catch(e){}
+      return {text:t, cached:false};
+    }catch(e){
+      let c = null; try{ c = localStorage.getItem(cacheKey); }catch(_){}
+      if(c !== null) return {text:c, cached:true};
+      throw e;
+    }
+  };
+  // 1) какие сезоны есть (по файлам в папке sezony)
+  const found = [], jobs = [], y1 = new Date().getFullYear() + 1;
+  for(let y = FIRST_YEAR; y <= y1; y++) for(const code in SEASONS)
+    jobs.push(fetch('sezony/'+code+'-'+y+'.txt', {method:'HEAD', cache:'no-cache'}).then(r=>{ if(r.ok) found.push(parseSeasonId(code+'-'+y)); }).catch(()=>{}));
+  await Promise.all(jobs);
+  found.sort((a,b)=>b.sort-a.sort); // новые сверху
+  // 2) какой сезон показывать: ?s=zima-2026, имя файла вида zima-2026.html, иначе самый новый
+  const want = parseSeasonId(new URLSearchParams(location.search).get('s')) || parseSeasonId((location.pathname.split('/').pop()||'').replace(/\.html?$/i,''));
+  const cur = want || found[0];
+  if(!cur){ problem('<b>Не найден ни один файл сезона.</b><br>Нужен файл вида <code>sezony/zima-2026.txt</code> (сезон и год в имени).'); return; }
+  // 3) меню сезонов
+  if(found.length){
+    $('seasonsList').innerHTML = found.map(s=>'<a href="?s='+s.id+'"'+(s.id===cur.id?' class="cur" aria-current="page"':'')+'>🦊 '+esc(s.label)+'</a>').join('');
+    $('seasonsMenu').hidden = false;
+  }
+  // 4) тексты
+  let base, season;
+  try{ season = await getText('sezony/'+cur.id+'.txt', 'ljChkTxt_'+cur.id); }
+  catch(e){ problem('<b>Не нашёл файл сезона «'+esc(cur.label)+'».</b><br>Ожидался файл <code>sezony/'+esc(cur.id)+'.txt</code>. Выберите другой сезон в меню «Сезоны» вверху.'); return; }
+  try{ base = await getText('base.txt', 'ljChkTxt_base'); }
+  catch(e){ problem('<b>Не нашёл файл базовых разделов <code>base.txt</code>.</b> Он должен лежать рядом со страницей.'); return; }
+  const T = buildTemplate(base.text, season.text, cur);
+  if(!T.categories.length){ problem('<b>В файле сезона нет ни одного раздела.</b> Проверьте его на странице <a href="proverka.html">proverka.html</a>.'); return; }
+  // 5) тема оформления
+  await new Promise(res=>{ const l = $('themeLink'); l.onload = res; l.onerror = res; l.href = 'themes/'+cur.code+'.css'; setTimeout(res, 2500); });
+  // 6) запуск
+  const sc = document.createElement('script');
+  sc.textContent = 'const EMBEDDED_TEMPLATE = ' + JSON.stringify(T) + ';\nconst STORAGE_KEY = ' + JSON.stringify('ljChk_'+cur.id) + ';\nconst CALENDAR_URL = ' + JSON.stringify(T.calendar||'') + ';\n' + $('main').textContent;
+  document.body.append(sc);
+  document.body.classList.remove('loading');
+})();
+</script>
+<script type="text/plain" id="main">
+
+const CHALLENGE_COMPLETE_THRESHOLD = 10; // ссылок в одном задании = выполненный челлендж
+/* EMBEDDED_TEMPLATE, STORAGE_KEY и CALENDAR_URL создаются загрузчиком из текстовых файлов (base.txt + sezony/*.txt). */
+
+function applyTemplate(st){ // список заданий всегда берётся из текстовых файлов; личный прогресс (по id заданий) не трогаем
+  st.title = EMBEDDED_TEMPLATE.title;
+  st.coverImage = EMBEDDED_TEMPLATE.coverImage || '';
+  st.quotas = EMBEDDED_TEMPLATE.quotas;
+  st.categories = EMBEDDED_TEMPLATE.categories;
+}
+function loadState(){
+  let state;
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    state = raw ? JSON.parse(raw) : null;
+  }catch(e){ state = null; }
+  if(!state) state = { progress: { quotaTargets:{}, tasks:{}, collapsed:{} } };
+  if(!state.progress) state.progress = {quotaTargets:{}, tasks:{}, collapsed:{}};
+  if(!state.progress.collapsed) state.progress.collapsed = {};
+  if(!state.progress.milestones) state.progress.milestones = {global:0, cats:{}, tasks:{}};
+  if(!state.settings) state.settings = {nick:''};
+  applyTemplate(state);
+  return state;
+}
+
+let state = loadState();
+
+function findTask(id){
+  for(const cat of state.categories){
+    const task = cat.tasks.find(t=>t.id===id);
+    if(task) return {cat, task};
+  }
+  return null;
+}
+
+function isLikelyUrl(s){
+  const v = (s||'').trim();
+  if(!v || /\s/.test(v)) return false;
+  return /^https?:\/\/[^\s]+\.[^\s]+/i.test(v);
+}
+function isDuplicateLink(taskId, idx, val){
+  for(const tid in state.progress.tasks){
+    const ts = state.progress.tasks[tid];
+    if(!ts || !ts.links) continue;
+    for(let i=0;i<ts.links.length;i++){
+      if(tid===taskId && i===idx) continue;
+      if(ts.links[i].trim() === val) return true;
+    }
+  }
+  return false;
+}
+
+function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+function getTaskState(id){
+  if(!state.progress.tasks[id]) state.progress.tasks[id] = {checked:false, links:[''], marks:{liked:false}};
+  const t = state.progress.tasks[id];
+  if(!t.marks) t.marks = {liked:false};
+  return t;
+}
+
+function countDoneForQuota(){
+  return Object.values(state.progress.tasks).filter(t=>t.checked).length;
+}
+
+function renderProgress(){
+  const total = state.categories.reduce((s,c)=>s+c.tasks.length,0);
+  const done = countDoneForQuota();
+  const pct = total ? Math.round(done/total*100) : 0;
+  document.getElementById('progressLabel').textContent = `${done} / ${total}`;
+  document.getElementById('progressBarFill').style.width = pct+'%';
+  document.getElementById('progressPct').textContent = pct+'%';
+}
+
+/* Локальный подсчёт статистики — без сети, из того же state,
+   тем же фильтром isLikelyUrl, что используется для подсветки "плохих" ссылок. */
+/* Задание считается челленджем, если в названии раздела или его подзаголовка есть «челлендж». */
+function isChallengeAt(cat, idx){
+  if(/челлендж/i.test(cat.name||'')) return true;
+  let cur = null;
+  (cat.sections||[]).forEach(sc=>{ if(sc.at <= idx) cur = sc; });
+  return !!(cur && /челлендж/i.test(cur.title||''));
+}
+function sectionsBefore(cat, idx){ // подзаголовки внутри раздела (строки «>>» между заданиями)
+  return (cat.sections||[]).filter(sc=>sc.at === idx).map(sc=>`<div class="sub-head">${formatTaskText(sc.title)}</div>`).join('');
+}
+function renderLocalStats(){
+  const statsListEl = document.getElementById('statsList');
+  if(!statsListEl) return;
+  let totalLinks = 0, challengeLinks = 0, completedChallenges = 0;
+  state.categories.forEach(cat=>{
+    cat.tasks.forEach((t,tIdx)=>{
+      const isChallenge = isChallengeAt(cat, tIdx);
+      const ts = state.progress.tasks[t.id];
+      if(!ts || !ts.links) return;
+      const count = ts.links.filter(isLikelyUrl).length;
+      totalLinks += count;
+      if(isChallenge){
+        challengeLinks += count;
+        if(count > 0 && count % CHALLENGE_COMPLETE_THRESHOLD === 0) completedChallenges++;
+      }
+    });
+  });
+  statsListEl.innerHTML = `
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <div> <b>Всего выполнено: <span class="mono">${totalLinks}</span> | </b> <b> Из них в «Челленджах»: <span class="mono">${challengeLinks}</span> | </b> <b> Выполнено челленджей: <span class="mono">${completedChallenges}</span></b></div>
+	  </div>
+  `;
+}
+
+function renderMarathon(){
+  
+  const active = document.activeElement;
+  let restoreSelector = null, selStart = null, selEnd = null;
+  const catViewEl = document.getElementById('categoriesView');
+  if(active && catViewEl && catViewEl.contains(active) && active.dataset){
+    const key = Object.keys(active.dataset)[0];
+    if(key){ restoreSelector = `[data-${key}="${CSS.escape(active.dataset[key])}"]`; }
+    if(typeof active.selectionStart === 'number'){ selStart = active.selectionStart; selEnd = active.selectionEnd; }
+  }
+  const scrollY = window.scrollY;
+
+  document.getElementById('marathonTitle').textContent = '🦊 ' + (state.title || 'Марафон ЖЖ');
+  document.title = state.title || document.title;
+  document.getElementById('nickInput').value = state.settings.nick || '';
+  renderCover();
+  renderLocalStats();
+
+  const qEl = document.getElementById('quotasList');
+  qEl.innerHTML = state.quotas.map(q=>{
+    const target = state.progress.quotaTargets[q.id] ?? '';
+    return `<div class="quota">
+      <div class="label">${escHtml(q.label)}</div>
+      <div class="set">
+        <input type="number" min="0" placeholder="N" value="${target}" data-quota="${q.id}">
+        <span class="hint">${escHtml(q.unit)}</span>
+      </div>
+    </div>`;
+  }).join('') || '<div class="empty">квоты не заданы</div>';
+  qEl.parentElement.style.display = state.quotas.length ? '' : 'none'; // нет планов в файлах: блок скрыт
+
+  const cEl = document.getElementById('categoriesView');
+  cEl.innerHTML = state.categories.map(cat=>{
+    const collapsed = !!state.progress.collapsed[cat.id];
+    return `
+    <div class="card ${collapsed?'collapsed':''}">
+      <div class="cat-header">
+        <div class="row" style="gap:6px;">
+          <button class="cat-toggle" data-toggle="${cat.id}">${collapsed?'▸':'▾'}</button>
+          <h3>${escHtml(cat.name)}</h3>
+        </div>
+        <span class="hint mono">${cat.tasks.filter(t=>getTaskState(t.id).checked).length} / ${cat.tasks.length}</span>
+      </div>
+      <div class="cat-body">
+        ${cat.desc && cat.desc.trim() ? `<div class="cat-desc">${formatTaskText(cat.desc)}</div>` : ''}
+        <div class="task-grid">
+          ${cat.tasks.map((t,idx)=>{
+  const ts = getTaskState(t.id);
+  return sectionsBefore(cat, idx) + `<div class="task-card ${ts.checked?'done':''}">
+    <div class="task-card-inner">
+      <label>
+        <input type="checkbox" ${ts.checked?'checked':''} data-check="${t.id}">
+        <span><span class="task-num">${idx+1}.</span> ${formatTaskText(t.text)}</span>
+      </label>
+                <div class="task-marks">
+                  <button type="button" class="mark-btn ${ts.marks.liked?'on':''}" data-mark="${t.id}|liked" title="Понравилось">♥</button>
+                </div>
+                ${ts.checked ? `<div class="links">
+                ${ts.links.map((v,i)=>{
+                  const val = v.trim();
+                  const bad = val && !isLikelyUrl(val);
+                  const dup = val && !bad && isDuplicateLink(t.id, i, val);
+                  return `<div class="link-field">
+                    <div class="link-row">
+                      <span class="link-num">${i+1}.</span>
+                      <input type="text" class="${(bad||dup)?'link-bad':''}" placeholder="ссылка на пост" value="${escAttr(v)}" data-link="${t.id}|${i}">
+                    </div>
+                    ${bad ? '<span class="link-warn">⚠ это не похоже на ссылку</span>' : ''}
+                    ${dup ? '<span class="link-warn">⚠ такая ссылка уже есть в чек-листе</span>' : ''}
+                  </div>`;
+                }).join('')}
+                </div>` : ''}
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+  }).join('') || '<div class="empty">категории не заданы</div>';
+
+  save();
+  renderProgress();
+
+  if(restoreSelector){
+    const el = document.querySelector(restoreSelector);
+    if(el){
+      el.focus({preventScroll:true});
+      if(selStart!=null && el.setSelectionRange){ try{ el.setSelectionRange(selStart, selEnd); }catch(e){} }
+    }
+  }
+  window.scrollTo(0, scrollY);
+}
+
+function renderCover(){
+  const wrap = document.getElementById('coverImageWrap');
+  const img = document.getElementById('coverImageImg');
+  const url = (state.coverImage || '').trim();
+  if(url){
+    img.onerror = ()=>{ wrap.style.display = 'none'; };
+    img.src = url;
+    wrap.style.display = 'block';
+  } else {
+    wrap.style.display = 'none';
+  }
+}
+
+document.getElementById('nickInput').addEventListener('input', e=>{ state.settings.nick = e.target.value; save(); });
+
+document.getElementById('quotasList').addEventListener('input', e=>{
+  if(e.target.dataset.quota){
+    state.progress.quotaTargets[e.target.dataset.quota] = e.target.value;
+    save();
+  }
+});
+
+function celebrate(message, emojis, count){
+  let layer = document.getElementById('celebrateLayer');
+  if(!layer){
+    layer = document.createElement('div');
+    layer.id = 'celebrateLayer';
+    document.body.appendChild(layer);
+  }
+  const msg = document.createElement('div');
+  msg.className = 'celebrate-msg';
+  msg.textContent = message;
+  layer.appendChild(msg);
+  setTimeout(()=>msg.remove(), 2700);
+
+  for(let i=0;i<count;i++){
+    const p = document.createElement('span');
+    p.className = 'celebrate-particle';
+    p.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    p.style.left = Math.random()*100 + 'vw';
+    const duration = 1.6 + Math.random()*1.2;
+    const delay = Math.random()*0.6;
+    p.style.animationDuration = duration+'s';
+    p.style.animationDelay = delay+'s';
+    layer.appendChild(p);
+    setTimeout(()=>p.remove(), (duration+delay+0.3)*1000);
+  }
+}
+
+function checkTaskLinkMilestone(taskId){
+  if(!state.progress.milestones) state.progress.milestones = {global:0, cats:{}, tasks:{}};
+  if(!state.progress.milestones.tasks) state.progress.milestones.tasks = {};
+
+  const ts = getTaskState(taskId);
+  const validCount = ts.links.filter(isLikelyUrl).length;
+
+  if(validCount > 0 && validCount % CHALLENGE_COMPLETE_THRESHOLD === 0 && validCount > (state.progress.milestones.tasks[taskId]||0)){
+    state.progress.milestones.tasks[taskId] = validCount;
+    const found = findTask(taskId);
+    const label = found ? found.task.text.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\*\*/g,'') : 'задание';
+    celebrate(`«${label}» — ${validCount} ссылок в одном задании! 🎆`, ['💖','✨','❄️','🍩'], 28);
+  }
+  save();
+}
+
+function checkGlobalLinkMilestone(){
+  if(!state.progress.milestones) state.progress.milestones = {global:0, cats:{}, tasks:{}};
+
+  const totalLinks = Object.values(state.progress.tasks)
+    .reduce((sum,t) => sum + (t.links ? t.links.filter(v => isLikelyUrl(v)).length : 0), 0);
+
+  if(totalLinks > 0 && totalLinks % CHALLENGE_COMPLETE_THRESHOLD === 0 && totalLinks > state.progress.milestones.global){
+    state.progress.milestones.global = totalLinks;
+    celebrate(`Респект! Уже ${totalLinks} 🍬`, ['🍬','🍭','🍰'], 16);
+  }
+  save();
+}
+
+document.getElementById('categoriesView').addEventListener('change', e=>{
+  if(e.target.dataset.check){
+    const id = e.target.dataset.check;
+    const ts = getTaskState(id);
+    ts.checked = e.target.checked;
+    if(ts.checked && ts.links.length===0) ts.links=[''];
+    save(); renderMarathon();
+  }
+});
+document.getElementById('categoriesView').addEventListener('input', e=>{
+  if(e.target.dataset.link){
+    const [id, idxStr] = e.target.dataset.link.split('|');
+    const idx = parseInt(idxStr,10);
+    const ts = getTaskState(id);
+    ts.links[idx] = e.target.value;
+    if(idx === ts.links.length-1 && e.target.value.trim()!==''){
+      ts.links.push('');
+      save();
+      checkGlobalLinkMilestone();
+      renderMarathon();
+    } else {
+      save();
+      checkGlobalLinkMilestone();
+    }
+  }
+});
+document.getElementById('categoriesView').addEventListener('keydown', e=>{
+  if(e.key === 'Enter' && e.target.dataset.link){
+    e.preventDefault();
+    e.target.blur();
+  }
+});
+document.getElementById('categoriesView').addEventListener('focusout', e=>{
+  if(e.target.dataset.link){
+    const [id, idxStr] = e.target.dataset.link.split('|');
+    const idx = parseInt(idxStr,10);
+    const val = e.target.value.trim();
+    if(!val) return;
+    const bad = !isLikelyUrl(val);
+    const dup = !bad && isDuplicateLink(id, idx, val);
+    if(bad || dup){
+      renderMarathon();
+      return; // некорректная или повторная ссылка — в статистику не идёт
+    }
+    checkTaskLinkMilestone(id);
+    checkGlobalLinkMilestone();
+    renderMarathon();
+  }
+});
+document.getElementById('categoriesView').addEventListener('click', e=>{
+  const toggleBtn = e.target.closest('[data-toggle]');
+  if(toggleBtn){
+    const id = toggleBtn.dataset.toggle;
+    const collapsed = !state.progress.collapsed[id];
+    state.progress.collapsed[id] = collapsed;
+    save();
+    const card = toggleBtn.closest('.card');
+    card.classList.toggle('collapsed', collapsed);
+    toggleBtn.textContent = collapsed ? '▸' : '▾';
+    return;
+  }
+  const markBtn = e.target.closest('[data-mark]');
+  if(markBtn){
+    const [id, key] = markBtn.dataset.mark.split('|');
+    const ts = getTaskState(id);
+    ts.marks[key] = !ts.marks[key];
+    save();
+    markBtn.classList.toggle('on', ts.marks[key]);
+  }
+});
+document.getElementById('collapseAllBtn').addEventListener('click', ()=>{
+  state.categories.forEach(c=>{ state.progress.collapsed[c.id] = true; });
+  save();
+  document.querySelectorAll('#categoriesView .card').forEach(card=>card.classList.add('collapsed'));
+  document.querySelectorAll('#categoriesView .cat-toggle').forEach(b=>b.textContent='▸');
+});
+document.getElementById('expandAllBtn').addEventListener('click', ()=>{
+  state.categories.forEach(c=>{ state.progress.collapsed[c.id] = false; });
+  save();
+  document.querySelectorAll('#categoriesView .card').forEach(card=>card.classList.remove('collapsed'));
+  document.querySelectorAll('#categoriesView .cat-toggle').forEach(b=>b.textContent='▾');
+});
+
+function download(filename, obj){
+  const blob = new Blob([JSON.stringify(obj,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+document.getElementById('exportFull').addEventListener('click', ()=>{
+  download('marathon-progress.json', state);
+});
+document.getElementById('importFullBtn').addEventListener('click', ()=>document.getElementById('fileInputFull').click());
+document.getElementById('resetAllBtn').addEventListener('click', ()=>{
+  if(!confirm('Точно стереть весь ваш прогресс — все галочки, ссылки и цели на сезон? Список заданий останется, отменить сброс нельзя.')) return;
+  state.progress = {quotaTargets:{}, tasks:{}, collapsed:{}};
+  save();
+  renderMarathon();
+});
+document.getElementById('fileInputFull').addEventListener('change', e=>{
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{
+    try{
+      state = JSON.parse(r.result);
+      applyTemplate(state);
+      if(!state.progress) state.progress={quotaTargets:{}, tasks:{}, collapsed:{}};
+      if(!state.progress.collapsed) state.progress.collapsed = {};
+      if(!state.progress.milestones) state.progress.milestones = {global:0, cats:{}, tasks:{}};
+      if(!state.settings) state.settings={nick:''};
+      save(); renderMarathon();
+    }catch(err){ alert('Не удалось прочитать сохраненный файл'); }
+  };
+  r.readAsText(f);
+});
+
+function escHtml(s){ return (s||'').replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function formatTaskText(s){
+  let out = escHtml(s);
+  out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, text, url)=>{
+    const cls = text.trim().startsWith('#') ? ' class="tag-link"' : '';
+    return `<a href="${url}" target="_blank" rel="noopener noreferrer"${cls}>${text}</a>`;
+  });
+  out = out.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  return out;
+}
+function escAttr(s){ return (s||'').replace(/"/g,'&quot;'); }
+
+(function(){ const a = document.getElementById('calendarLink'); if(/^https:\/\//i.test(CALENDAR_URL)){ a.href = CALENDAR_URL; } else { a.parentElement.style.display = 'none'; } })();
+renderMarathon();
+</script>
+</body>
+</html>

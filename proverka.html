@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Проверка файла сезона</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{--paper:#F2F6FA;--paper-2:#E6EDF5;--ink:#1E2B3A;--ink-soft:#5A6B7D;--forest:#26466E;--forest-2:#3F6A9A;--amber:#3C8FB0;--amber-soft:#DCEBF6;--coral:#B24A5E;--line:#C8D6E4;--card:#FBFDFF;--card2:#FDFEFF;--coral-bg:#F9E7EB;--coral-bg2:#F2D3DA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:18px 18px 60px}
+h1{margin:6px 0 4px;color:var(--forest);font-size:1.8rem}
+h2{margin:22px 0 8px;color:var(--forest);font-size:1.2rem}
+.hint{color:var(--ink-soft);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select,input[type=number],button{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--forest)}
+button{cursor:pointer}
+button:hover{border-color:var(--forest)}
+button.main{background:var(--forest);color:#fff;border-color:var(--forest);font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+textarea{width:100%;min-height:340px;font:14px/1.4 Consolas,Menlo,monospace;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);resize:vertical}
+.status{padding:12px 16px;border-radius:12px;font-weight:700;margin:12px 0}
+.ok{background:#E3F4E6;color:#1F6B34}
+.warn{background:#FFF4D6;color:#7A5A00}
+.bad{background:var(--coral-bg);color:var(--coral)}
+ul.notes{margin:8px 0 0;padding-left:20px}
+ul.notes li{margin:3px 0}
+.ln{display:inline-block;min-width:4.5em;color:var(--ink-soft);font-family:monospace}
+.cat{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:8px 0;overflow:hidden}
+.cat h3{margin:0;padding:10px 14px;background:var(--amber-soft);color:var(--forest);font-size:1.02rem;display:flex;justify-content:space-between;gap:10px}
+.cat .desc{padding:8px 14px 0;color:var(--ink-soft);font-size:.92rem}
+.cat .t{padding:7px 14px;border-top:1px dashed var(--line);font-size:.93rem}
+.cat .more{padding:6px 14px 10px;color:var(--ink-soft);font-size:.88rem}
+.basebadge{font-weight:400;font-size:.8rem;color:var(--ink-soft)}
+code{background:var(--paper-2);padding:1px 5px;border-radius:5px}
+a{color:var(--forest)}
+</style>
+<link id="themeLink" rel="stylesheet" href="themes/zima.css">
+</head><body><main>
+<a href="./">🦊 ЧаВО и правила</a> · <a href="checklist.html">Чек-лист</a>
+<h1>🦊 Проверка и подготовка файла сезона</h1>
+<p class="hint">Вставьте сюда текст с заданиями и посмотрите, как программа его поймёт. Если всё хорошо, нажмите «Скачать файл»: он сам получит правильное имя и правильную кодировку. Останется только загрузить его на GitHub (см. памятку).</p>
+
+<div class="card">
+  <div class="row">
+    <label>Сезон: <select id="season"><option value="vesna">Весна</option><option value="leto">Лето</option><option value="osen">Осень</option><option value="zima" selected>Зима</option></select></label>
+    <label>Год: <input type="number" id="year" min="2020" max="2100" style="width:6.5em"></label>
+    <button id="sample">Вставить образец</button>
+    <label class="hint">Открыть готовый файл: <input type="file" id="file" accept=".txt,text/plain"></label>
+  </div>
+</div>
+
+<textarea id="txt" spellcheck="false" placeholder="Сюда вставьте текст с заданиями. Нужна подсказка? Нажмите «Вставить образец»."></textarea>
+
+<div id="status"></div>
+<div id="notes"></div>
+
+<div class="row" style="margin-top:12px">
+  <button class="main" id="dl" disabled>Скачать файл</button>
+  <label class="hint"><input type="checkbox" id="withBase" disabled> показать вместе с базовыми разделами <span id="baseNote"></span></label>
+</div>
+
+<h2>Что получится</h2>
+<div id="meta" class="card hint">Здесь появится название, обложка и планы на сезон.</div>
+<div id="preview"></div>
+
+<script>
+/* ---- разбор текстовых файлов (общий для чек-листа и страницы проверки) ---- */
+const SEASONS={vesna:{name:'Весна',order:1},leto:{name:'Лето',order:2},osen:{name:'Осень',order:3},zima:{name:'Зима',order:4}};
+const SEASON_ALIAS={'весна':'vesna','лето':'leto','осень':'osen','зима':'zima','spring':'vesna','summer':'leto','autumn':'osen','fall':'osen','winter':'zima'};
+function parseSeasonId(x){
+  const m=/^\s*([A-Za-zА-Яа-яЁё]+)[-_ ](\d{4})\s*$/.exec(String(x||''));
+  if(!m)return null;
+  const w=m[1].toLowerCase(),code=SEASONS[w]?w:SEASON_ALIAS[w];
+  return code?{code:code,year:+m[2],id:code+'-'+m[2],label:SEASONS[code].name+' '+m[2],sort:+m[2]*10+SEASONS[code].order}:null;
+}
+const MARK_SEASON=/^[ \t]*\[\[\s*СЕЗОН\s*\]\][ \t]*$/im;
+const MARK_TAIL=/^[ \t]*\[\[\s*В\s*КОНЕЦ\s*\]\][ \t]*$/im;
+function hid(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+/* Разбор одного куска текста: настройки (@…), планы, разделы (>>>), пояснения и подзаголовки (>>), задания.
+   Задание: строка; несколько строк — со знаком \ в конце каждой, либо всё задание в квадратных скобках [ … ]. */
+function parseSource(txt){
+  const notes=[],meta={},quotas=[],cats=[];
+  const lines=String(txt||'').replace(/^\uFEFF/,'').split(/\r?\n/);
+  let cur=null,buf=null,bufStart=0,inPlans=false,bb=null,bbStart=0;
+  const newCat=(name,ln)=>{const c={name:name,desc:'',tasks:[],ln:ln,dl:[],sections:[]};cats.push(c);return c};
+  const addTask=(text,ln)=>{const t=String(text).trim();if(!t)return;if(!cur)cur=newCat('Без названия',ln);cur.tasks.push({text:t,ln:ln})};
+  const flush=()=>{
+    if(buf&&buf.length){
+      notes.push({ln:bufStart,msg:'многострочное задание не закончено: строка заканчивается на «\\», а дальше нет продолжения'});
+      addTask(buf.join('\n'),bufStart);
+    }
+    buf=null;
+  };
+  const dropBracket=(ln)=>{ // скобка не закрыта: сохраняем текст как есть и предупреждаем
+    if(!bb)return;
+    notes.push({ln:bbStart,msg:'задание в квадратных скобках не закрыто: в конце нет «]» (текст сохранён как есть)'});
+    addTask('['+bb.join('\n'),bbStart);bb=null;
+  };
+  const link=(key,val,ln)=>{
+    if(!val)return;
+    if(/^https:\/\/\S+$/i.test(val))meta[key]=val;
+    else notes.push({ln:ln,msg:'нужна ссылка вида https://… (иначе она будет пропущена)'});
+  };
+  lines.forEach((raw,i)=>{
+    const ln=i+1,line=raw.trim();
+    if(line.startsWith('//'))return;
+    if(bb){
+      if(!line||line.startsWith('@')||line.startsWith('>>'))dropBracket(ln);
+      else{bb.push(line);if(line.endsWith(']')){const t=bb.join('\n');bb=null;addTask(t.slice(0,-1),bbStart)}return}
+    }
+    if(!line){flush();return}
+    if(line.startsWith('@')){
+      flush();
+      const m=/^@\s*([^:：]+)[:：]\s*(.*)$/.exec(line);
+      if(!m){notes.push({ln:ln,msg:'строка начинается с «@», но после названия нет двоеточия'});return}
+      const key=m[1].trim().toLowerCase(),val=m[2].trim();
+      inPlans=false;
+      if(key==='название'||key==='title')meta.title=val;
+      else if(key==='обложка'||key==='cover')link('cover',val,ln);
+      else if(key==='календарь'||key==='calendar')link('calendar',val,ln);
+      else if(key==='планы'||key==='квоты'||key==='plans')inPlans=true;
+      else notes.push({ln:ln,msg:'неизвестная настройка «@'+m[1].trim()+'» (понимаю: @название, @обложка, @календарь, @планы)'});
+      return;
+    }
+    if(line.startsWith('>>>')){
+      flush();inPlans=false;
+      const name=line.replace(/^>>>\s*/,'').trim();
+      if(!name){notes.push({ln:ln,msg:'«>>>» без названия раздела'});return}
+      cur=cats.find(c=>c.name.toLowerCase()===name.toLowerCase())||newCat(name,ln);
+      return;
+    }
+    if(line.startsWith('>>')){
+      flush();inPlans=false;
+      if(!cur){cur=newCat('Без названия',ln);notes.push({ln:ln,msg:'пояснение стоит до первой строки «>>> Название раздела»'})}
+      cur.dl.push({text:line.replace(/^>>\s*/,''),at:cur.tasks.length});
+      return;
+    }
+    if(inPlans){
+      const p=line.split('|'),label=p[0].trim();
+      if(label)quotas.push({label:label,unit:(p[1]||'').trim()||'... постов'});
+      return;
+    }
+    if(!cur){cur=newCat('Без названия',ln);notes.push({ln:ln,msg:'задание стоит до первой строки «>>> Название раздела», оно попало в раздел «Без названия»'})}
+    // задание в квадратных скобках (но не ссылка вида [текст](адрес))
+    if(!buf&&line.startsWith('[')&&!/^\[[^\]]*\]\(/.test(line)){
+      if(line.endsWith(']'))addTask(line.slice(1,-1),ln);
+      else{bb=[line.slice(1)];bbStart=ln}
+      return;
+    }
+    if(line.endsWith('\\')){
+      if(!buf){buf=[];bufStart=ln}
+      buf.push(line.slice(0,-1).trim());
+    }else{
+      if(!buf){buf=[];bufStart=ln}
+      buf.push(line);
+      const t=buf.join('\n');buf=null;
+      addTask(t,bufStart);
+    }
+  });
+  dropBracket(lines.length);
+  flush();
+  cats.forEach(c=>{
+    // строки «>>»: если после них в разделе есть задания, это подзаголовки внутри раздела; иначе пояснение к разделу
+    const sub=c.dl.some(d=>d.at>0);
+    if(sub)c.sections=c.dl.filter(d=>d.at<c.tasks.length).map(d=>({at:d.at,title:d.text}));
+    else c.desc=c.dl.map(d=>d.text).join('\n');
+    if(!c.tasks.length)notes.push({ln:c.ln,msg:'раздел «'+c.name+'» пустой (в нём нет заданий)'});
+    const seen={};
+    c.tasks.forEach(t=>{const k=t.text.toLowerCase();if(seen[k])notes.push({ln:t.ln,msg:'задание повторяется в разделе «'+c.name+'»: «'+t.text.slice(0,50)+'…»'});seen[k]=1});
+  });
+  return {meta:meta,quotas:quotas,cats:cats,notes:notes};
+}
+/* Склейка: база (до [[СЕЗОН]]) + сезонные разделы + база (после) + хвост сезона ([[В КОНЕЦ]]). */
+function buildTemplate(baseText,seasonText,season){
+  const bp=String(baseText||'').split(MARK_SEASON),sp=String(seasonText||'').split(MARK_TAIL);
+  const bpre=parseSource(bp[0]),bpost=parseSource(bp.slice(1).join('\n')),smid=parseSource(sp[0]),stail=parseSource(sp.slice(1).join('\n'));
+  const used={},uniq=(base)=>{let id=base,n=1;while(used[id]){n++;id=base+'_'+n}used[id]=1;return id};
+  const cats=[].concat(bpre.cats,smid.cats,bpost.cats,stail.cats).map(c=>({
+    id:uniq('c'+hid(c.name)),name:c.name,desc:c.desc,sections:c.sections,
+    tasks:c.tasks.map(t=>({id:uniq('t'+hid(c.name+'\n'+t.text)),text:t.text}))
+  }));
+  const quotas=[].concat(bpre.quotas,bpost.quotas,smid.quotas,stail.quotas).map(q=>({id:uniq('q'+hid(q.label)),label:q.label,unit:q.unit}));
+  const meta=Object.assign({},stail.meta,smid.meta);
+  return {
+    title:meta.title||('Чек-лист: '+(season?season.label:'сезон')),
+    coverImage:meta.cover||'',calendar:meta.calendar||'',quotas:quotas,categories:cats,
+    notes:{base:bpre.notes.concat(bpost.notes),season:smid.notes.concat(stail.notes)}
+  };
+}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>').replace(/\n/g,'<br>');
+const SAMPLE=`// ОБРАЗЕЦ. Строки, начинающиеся с двух косых //, программа пропускает: это заметки для вас.
+// 1) Настройки (все необязательные):
+@название: #НЕСКУЧНАЯВЕСНА. Чек-лист от 4ek-Lisa
+@обложка: https://ссылка-на-картинку.png
+@календарь: https://ссылка-на-календарь
+// 2) Планы на сезон. По строке: название | подпись у поля (после | можно не писать)
+@планы:
+Весенние слова | ... постов
+Авторские задания | ... постов
+// 3) Разделы и задания. Раздел начинается с >>>, пояснение к нему с >>, каждое задание на своей строке.
+>>> 🌸 МАРТ: Капель и подснежники
+>> Пояснение к разделу (необязательно)
+Первое задание
+Второе задание со ссылкой: [нажмите здесь](https://www.livejournal.com/)
+Задание, которое занимает несколько строк: ставим \\ в конце каждой строки, кроме последней \\
+вот вторая строка этого же задания
+
+>>> #ВЕСЕННИЕХЕШМОБЫ
+Ещё задание
+// 4) Разделы, которые должны стоять ПОСЛЕ хешмобов, пишите ниже этой строки:
+[[В КОНЕЦ]]
+>>> ЧЕЛЛЕНДЖИ
+Задание челленджа
+`.replace(/\\\\/g,'\\');
+let BASE=null;
+fetch('base.txt',{cache:'no-cache'}).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>{BASE=new TextDecoder('utf-8').decode(b);$('withBase').disabled=false;$('baseNote').textContent='';run()}).catch(()=>{$('baseNote').textContent='(доступно, когда страница открыта с сайта)'});
+$('year').value=new Date().getFullYear();
+function theme(){$('themeLink').href='themes/'+$('season').value+'.css'}
+function fileName(){return $('season').value+'-'+$('year').value+'.txt'}
+function run(){
+  const txt=$('txt').value,id=parseSeasonId($('season').value+'-'+$('year').value);
+  $('dl').textContent='Скачать файл «'+fileName()+'»';
+  if(!txt.trim()){$('status').innerHTML='';$('notes').innerHTML='';$('preview').innerHTML='';$('dl').disabled=true;$('meta').innerHTML='Здесь появится название, обложка и планы на сезон.';return}
+  const withBase=$('withBase').checked&&BASE!==null;
+  const T=buildTemplate(withBase?BASE:'',txt,id),notes=T.notes.season;
+  const seasonOnly=notes.length?notes:[];
+  const nCats=T.categories.length,nTasks=T.categories.reduce((s,c)=>s+c.tasks.length,0);
+  let cls,msg;
+  if(!nCats){cls='bad';msg='❌ Не нашёл ни одного раздела. Раздел должен начинаться со строки «>>> Название».'}
+  else if(seasonOnly.length){cls='warn';msg='⚠ Файл читается, но есть замечания: '+seasonOnly.length+'. Загрузить можно, но лучше посмотреть, всё ли так, как задумано.'}
+  else{cls='ok';msg='✅ Всё в порядке: разделов '+nCats+', заданий '+nTasks+'.'}
+  $('status').innerHTML='<div class="status '+cls+'">'+msg+'</div>';
+  $('notes').innerHTML=seasonOnly.length?'<div class="card"><ul class="notes">'+seasonOnly.map(n=>'<li><span class="ln">строка '+n.ln+'</span> '+esc(n.msg)+'</li>').join('')+'</ul></div>':'';
+  $('dl').disabled=!nCats;
+  $('meta').className='card';
+  $('meta').innerHTML='<div><b>Название:</b> '+esc(T.title)+(txt.indexOf('@название')<0?' <span class="hint">(не задано, подставлено автоматически)</span>':'')+'</div>'
+    +'<div><b>Обложка:</b> '+(T.coverImage?'<a href="'+esc(T.coverImage)+'" target="_blank" rel="noopener noreferrer">есть</a>':'нет')+'</div>'
+    +'<div><b>Ссылка «Календарь»:</b> '+(T.calendar?'<a href="'+esc(T.calendar)+'" target="_blank" rel="noopener noreferrer">есть</a>':'нет (кнопка не будет показана)')+'</div>'
+    +'<div><b>Планы на сезон:</b> '+(T.quotas.length?T.quotas.map(q=>esc(q.label)).join('; '):'нет')+'</div>';
+  const seasonNames={};parseSource(txt.split(MARK_TAIL).join('\n')).cats.forEach(c=>seasonNames[c.name.toLowerCase()]=1);
+  $('preview').innerHTML=T.categories.map(c=>{
+    const mine=!withBase||seasonNames[c.name.toLowerCase()];
+    return '<div class="cat"><h3><span>'+esc(c.name)+(withBase&&!mine?' <span class="basebadge">(базовый раздел)</span>':'')+'</span><span class="basebadge">заданий: '+c.tasks.length+'</span></h3>'
+      +(c.desc?'<div class="desc">'+fmt(c.desc)+'</div>':'')
+      +(c.sections&&c.sections.length?'<div class="desc">Подзаголовки внутри раздела: '+c.sections.map(x=>'<b>'+esc(x.title)+'</b> (с задания №'+(x.at+1)+')').join('; ')+'</div>':'')
+      +c.tasks.slice(0,3).map(t=>'<div class="t">'+fmt(t.text)+'</div>').join('')
+      +(c.tasks.length>3?'<div class="more">… и ещё '+(c.tasks.length-3)+'</div>':'')+'</div>';
+  }).join('');
+}
+$('txt').addEventListener('input',run);$('withBase').addEventListener('change',run);
+$('season').addEventListener('change',()=>{theme();run()});$('year').addEventListener('input',run);
+$('sample').addEventListener('click',()=>{if($('txt').value.trim()&&!confirm('Заменить текст в окне образцом?'))return;$('txt').value=SAMPLE;run()});
+$('file').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const m=parseSeasonId(f.name.replace(/\.txt$/i,''));if(m){$('season').value=m.code;$('year').value=m.year;theme()}
+  f.arrayBuffer().then(b=>{$('txt').value=new TextDecoder('utf-8').decode(b).replace(/^\uFEFF/,'');run()});e.target.value='';
+});
+$('dl').addEventListener('click',()=>{
+  const y=+$('year').value;if(!(y>=2020&&y<=2100)){alert('Впишите год из четырёх цифр, например 2027.');return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('txt').value],{type:'text/plain;charset=utf-8'}));a.download=fileName();a.click();
+});
+theme();
+</script>
+</main></body></html>
