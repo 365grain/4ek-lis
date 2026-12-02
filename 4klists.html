@@ -115,7 +115,7 @@
   }
   .faq-link:hover{ color:var(--amber); border-bottom-color:var(--forest); }
 .page-links{ margin:26px 0 8px; text-align:center; }
-  .page-links a{ color:var(--forest); font-weight:700; font-size:18px; text-decoration:none; border-bottom:2px solid var(--amber); padding-bottom:2px; }
+  .page-links a{ color:var(--forest); font-weight:700; font-size:calc(22px * var(--text-scale)); text-decoration:none; border-bottom:2px solid var(--amber); padding-bottom:2px; }
   .page-links a:hover{ color:var(--forest-2); }
 
   .sub-head{ grid-column:1/-1; margin:14px 2px 2px; padding:4px 4px 6px; font-weight:700; font-family:var(--font-display); color:var(--forest); border-bottom:2px solid var(--amber); }
@@ -137,8 +137,8 @@
 </head>
 <body class="loading">
 <nav class="topnav">
-  <a href="./" class="faq-link">🦊 ЧаВО и правила</a>
-  <details class="seasons" id="seasonsMenu" hidden><summary>🦊 Сезоны ▾</summary><div class="seasons-list" id="seasonsList"></div></details>
+  <a href="./" class="faq-link">ЧаВО и правила</a>
+  <details class="seasons" id="seasonsMenu" hidden><summary>Сезоны ▾</summary><div class="seasons-list" id="seasonsList"></div></details>
 </nav>
 <div id="loading">Загружаем чек-лист…</div>
 
@@ -188,7 +188,7 @@
     <button class="ghost" id="expandAllBtn">▾ развернуть все</button>
   </div>
   <div id="categoriesView"></div>
-  <div class="page-links"><a id="calendarLink" href="#">📅 Календарь</a></div>
+  <div class="page-links"><span class="cal-note">Задания по датам — на странице: </span><a id="calendarLink" href="#">📅 Календарь</a></div>
 </main>
 
 <footer class="progress">
