@@ -161,7 +161,7 @@
 [#иопогоде](https://www.livejournal.com/rsearch/?tags=%23%D0%B8%D0%BE%D0%BF%D0%BE%D0%B3%D0%BE%D0%B4%D0%B5&searchArea=post)
 
 >>Челленджи "на 10 раз"
-[#10лытдыбров](https://www.livejournal.com/rsearch/?tags=%2310%D0%BB%D1%8B%D1%82%D0%B4%D1%8B%D0%B1%D1%80%D0%BE%D0%B2&searchArea=post) — классика ЖЖ: истории о том, как проходит день. (Учеба, достижения, повседневная жизнь, дом, семья, быт, рабочие моменты и дорожные истории - все что угодно из личного)
+[#10лытдыбров](https://www.livejournal.com/rsearch/?tags=%2310%D0%BB%D1%8B%D1%82%D0%B4%D1%8B%D0%B1%D1%80%D0%BE%D0%B2&searchArea=post) \ классика ЖЖ: истории о том, как проходит день. (Учеба, достижения, повседневная жизнь, дом, семья, быт, рабочие моменты и дорожные истории - все что угодно из личного)
 [#10результатов](https://www.livejournal.com/rsearch/?tags=%2310%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D0%BE%D0%B2&searchArea=post)
 [#10неупущенных](https://www.livejournal.com/rsearch/?tags=%2310%D0%BD%D0%B5%D1%83%D0%BF%D1%83%D1%89%D0%B5%D0%BD%D0%BD%D1%8B%D1%85&searchArea=post)  — о том, о чём вы не рассказали в своё время и хотите восполнить.
 [#10фактов](https://www.livejournal.com/rsearch/?tags=%2310%D1%84%D0%B0%D0%BA%D1%82%D0%BE%D0%B2&searchArea=post)  — об интересных фактах. Научпоп, "это интересно".
@@ -174,4 +174,4 @@
 >>
 [#10шоу](https://www.livejournal.com/rsearch/?tags=%2310%D1%88%D0%BE%D1%83&searchArea=post) на экране, на эстраде
 [#10мероприятий](https://www.livejournal.com/rsearch/?tags=%2310%D0%BC%D0%B5%D1%80%D0%BE%D0%BF%D1%80%D0%B8%D1%8F%D1%82%D0%B8%D0%B9&searchArea=post)
-[#10днейпроекта](https://www.livejournal.com/rsearch/?tags=%2310%D0%B4%D0%BD%D0%B5%D0%B9%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0&searchArea=post) — вы сами решаете, о чём будете писать каждый день. **Первым постом вы должны описать проект!**
+[#10днейпроекта](https://www.livejournal.com/rsearch/?tags=%2310%D0%B4%D0%BD%D0%B5%D0%B9%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0&searchArea=post) \ вы сами решаете, о чём будете писать каждый день. **Первым постом вы должны описать проект!**
