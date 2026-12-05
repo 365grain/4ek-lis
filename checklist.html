@@ -157,8 +157,8 @@
   <div class="card" id="statsCard" >
     <h3 style="margin-bottom:10px;">Статистика</h3>
     <div id="statsList" class="hint">—</div>
-    <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--line); hidden">
-      <button class="ghost" id="sendFinalBtn">📤 Отправить итоги сезона</button>
+    <div style="display:none; margin-top:14px; padding-top:14px; border-top:1px solid var(--line); hidden">
+      <button  class="ghost" id="sendFinalBtn">📤 Отправить итоги сезона</button>
       <div class="hint" id="finalSendStatus" style="margin-top:6px;"></div>
     </div>
   </div>
@@ -1657,6 +1657,30 @@ function renderLocalStats(){
       <div> <b>Всего выполнено: <span class="mono">${totalLinks}</span> | </b> <b> Из них в «Челленджах»: <span class="mono">${challengeLinks}</span> | </b> <b> Выполнено челленджей: <span class="mono">${completedChallenges}</span></b></div>
 	  </div>
   `;
+const MIN_PRIZE_LINKS = 10; // порог выполненных заданий
+  if (totalLinks >= MIN_PRIZE_LINKS) {
+    const prizeWrap = document.createElement('div');
+    prizeWrap.style.marginTop = '12px';
+    prizeWrap.innerHTML = `<button type="button" class="ghost" id="openCalendarPrizeBtn" style="
+  background: #ff8026e0;
+  color: #fbfffd;
+  font-weight: 700;
+  padding: 12px 24px;
+  border: 2px solid #e51111;
+  border-radius: 50px;
+  outline: 1.5px solid #fff;
+  outline-offset: -5px;
+">🎁 Приз финалисту марафона →</button>`;
+    statsListEl.appendChild(prizeWrap);
+
+    document.getElementById('openCalendarPrizeBtn').addEventListener('click', () => {
+      sessionStorage.setItem('4eklis_prize_pass', JSON.stringify({
+        nick: (state.settings && state.settings.nick) || '',
+        count: totalLinks
+      }));
+      window.location.href = 'kalendar-print.html';
+    });
+  }
 }
 
 function collectFinalRows(){
