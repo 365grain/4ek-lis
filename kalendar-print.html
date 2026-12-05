@@ -886,7 +886,7 @@ function renderCalendar() {
 
   const nickVal = document.getElementById('nickLineInput').value.trim();
   const nickEl = document.getElementById('sheetNickLine');
-  nickEl.textContent = nickVal ? `Участник: ${nickVal}` : '';
+  nickEl.textContent = nickVal ? `Автор: ${nickVal}` : '';
   nickEl.style.display = nickVal ? 'block' : 'none';
 
   const firstDay = new Date(year, month, 1);
