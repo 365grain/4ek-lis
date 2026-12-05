@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Конструктор марафонского календаря — 4ek-Lis</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Comfortaa:wght@600;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
+<style>
+  :root {
+    --ui-bg: #F7F1E4;
+    --ui-card: #FFFDF8;
+    --ui-line: #DCD0AE;
+    --ui-ink: #2B2A24;
+    --ui-soft: #6B6656;
+    --ui-accent: #2F4A3D;
+    --ui-amber: #B8752E;
+
+    /* Текущая тема листа (по умолчанию Январь — холодный ледяной) */
+    --sheet-bg: #F8FBFD;
+    --sheet-border: #8EB2C7;
+    --sheet-accent: #2C536B;
+    --sheet-header-bg: #EAF3F8;
+    --sheet-weekend-bg: rgba(142, 178, 199, 0.13);
+    --sheet-cell-line: #D4E3EC;
+    --sheet-note-color: #466D85;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ui-bg);
+    color: var(--ui-ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    line-height: 1.45;
+  }
+
+  /* Заглушка при прямом заходе без пропуска из чек-листа */
+  #gateScreen {
+    max-width: 560px;
+    margin: 80px auto;
+    background: var(--ui-card);
+    border: 1px solid var(--ui-line);
+    border-radius: 14px;
+    padding: 32px 28px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  }
+  #gateScreen h2 {
+    margin: 0 0 12px;
+    color: var(--ui-accent);
+    font-family: 'Comfortaa', sans-serif;
+  }
+  #gateScreen p {
+    color: var(--ui-soft);
+    font-size: 16px;
+    margin: 0 0 22px;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--ui-accent);
+    color: #F7F1E4;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn-primary:hover { background: #3E6050; }
+
+  /* Основной интерфейс конструктора */
+  #appWrap {
+    display: none;
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 18px 20px 48px;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--ui-line);
+  }
+  .topbar h1 {
+    margin: 0;
+    font-size: 22px;
+    color: var(--ui-accent);
+    font-family: 'Comfortaa', sans-serif;
+  }
+  .topbar .badge {
+    font-size: 13px;
+    color: var(--ui-soft);
+    background: #EFE7D2;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--ui-line);
+  }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .workspace { grid-template-columns: 1fr; }
+  }
+
+  /* Панель настроек */
+  .controls {
+    background: var(--ui-card);
+    border: 1px solid var(--ui-line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .ctrl-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--ui-line);
+  }
+  .ctrl-group:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .ctrl-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ui-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .ctrl-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  select, input[type="text"], input[type="number"] {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 7px 10px;
+    border: 1px solid var(--ui-line);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--ui-ink);
+    width: 100%;
+  }
+  .ctrl-row select, .ctrl-row input[type="number"] {
+    width: auto;
+    flex: 1;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--ui-accent);
+  }
+  .slider-row {
+    display: grid;
+    grid-template-columns: 78px 1fr 38px;
+    gap: 8px;
+    align-items: center;
+    font-size: 12px;
+    color: var(--ui-soft);
+  }
+
+  .preset-thumbs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+  }
+  .thumb-btn {
+    border: 2px solid var(--ui-line);
+    border-radius: 7px;
+    padding: 0;
+    overflow: hidden;
+    height: 36px;
+    cursor: pointer;
+    background: #fff;
+    position: relative;
+  }
+  .thumb-btn.active {
+    border-color: var(--ui-amber);
+    box-shadow: 0 0 0 2px rgba(184,117,46,0.25);
+  }
+  .thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--ui-line);
+    background: #fff;
+    color: var(--ui-ink);
+    padding: 7px 11px;
+    border-radius: 7px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .btn-ghost:hover {
+    border-color: var(--ui-accent);
+    color: var(--ui-accent);
+  }
+  .btn-print {
+    width: 100%;
+    padding: 13px 16px;
+    font-size: 16px;
+    font-weight: 700;
+    background: #969974;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(184, 117, 46, 0.25);
+  }
+  .btn-print:hover { background: #A26422; }
+
+  .share-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .btn-share {
+    padding: 10px 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    background: var(--ui-accent);
+    color: #F7F1E4;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn-share:hover { background: #3E6050; }
+  .btn-share.secondary {
+    background: #EFE7D2;
+    color: var(--ui-ink);
+    border: 1px solid var(--ui-line);
+  }
+  .btn-share.secondary:hover {
+    border-color: var(--ui-accent);
+    color: var(--ui-accent);
+  }
+  .share-status {
+    font-size: 13px;
+    color: var(--ui-accent);
+    font-weight: 600;
+    min-height: 18px;
+    text-align: center;
+  }
+
+  .hint-small {
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--ui-soft);
+    margin: 0;
+  }
+  .hint-highlight {
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: #5C3812;
+    background: #FDF1DC;
+    border: 1px solid #E5BF82;
+    border-left: 4px solid var(--ui-amber);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin: 2px 0 0;
+  }
+
+  /* Область предпросмотра листа A4 */
+  .preview-stage {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #000;
+    overflow: hidden;
+  }
+
+  /* Обёртка для пропорционального масштабирования листа на узких экранах */
+  .sheet-scaler {
+    width: 210mm;
+    height: 297mm;
+    flex: none;
+    position: relative;
+  }
+
+  /* Сам лист A4: 210mm x 297mm */
+  .a4-sheet {
+    width: 210mm;
+    height: 297mm;
+    background: var(--sheet-bg);
+    padding: 10mm;
+    display: flex;
+    flex-direction: column;
+    gap: 7mm;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+    position: relative;
+    flex: none;
+    transform-origin: top left;
+    transition: background-color 0.2s ease;
+  }
+
+  @media (max-width: 600px) {
+    #appWrap { padding: 12px 10px 36px; }
+    .topbar h1 { font-size: 18px; }
+    .preview-stage { padding: 10px; }
+  }
+
+  /* Верхняя фоточасть (~46% полезной высоты) */
+  .photo-box {
+    width: 100%;
+    height: 126mm;
+    border-radius: 16px;
+    border: 1.5px solid var(--sheet-border);
+    overflow: hidden;
+    position: relative;
+    background: #EAE6DC;
+    flex: none;
+  }
+  .photo-box img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: center center;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* Нижняя календарная карточка (~51% полезной высоты) */
+  .cal-card {
+    width: 100%;
+    flex: 1;
+    border-radius: 16px;
+    border: 1.5px solid var(--sheet-border);
+    background: #FFFFFF;
+    padding: 5.5mm 6.5mm 5mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .cal-head {
+    text-align: center;
+    margin-bottom: 3mm;
+    position: relative;
+  }
+  .cal-motto {
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 13.5pt;
+    font-weight: 700;
+    color: var(--sheet-accent);
+    letter-spacing: 0.01em;
+    margin: 0;
+  }
+  .cal-month-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 1.5mm;
+  }
+  .cal-month-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24pt;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--sheet-accent);
+    text-transform: uppercase;
+    line-height: 1.05;
+    margin: 0;
+  }
+  .cal-ornament {
+    color: var(--sheet-border);
+    font-size: 15pt;
+    line-height: 1;
+  }
+  .cal-nick-line {
+    font-family: 'Caveat', cursive;
+    font-size: 13pt;
+    color: var(--sheet-note-color);
+    margin-top: 0.5mm;
+    min-height: 14pt;
+  }
+
+  /* Сетка дней недели и дат */
+  .cal-grid-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--sheet-cell-line);
+  }
+  .cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border-bottom: 1px solid var(--sheet-cell-line);
+  }
+  .cal-wd {
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: var(--sheet-accent);
+    padding: 2mm 0;
+  }
+  .cal-wd.wknd {
+    background: var(--sheet-weekend-bg);
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+  }
+
+  .cal-days {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-auto-rows: 1fr;
+  }
+  .cal-cell {
+    border-right: 1px solid var(--sheet-cell-line);
+    border-bottom: 1px solid var(--sheet-cell-line);
+    padding: 1.5mm 1.5mm 1.2mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .cal-cell:nth-child(7n) { border-right: none; }
+  .cal-cell.wknd { background: var(--sheet-weekend-bg); }
+  .cal-cell.empty { background: transparent; }
+  .cal-cell.empty.wknd { background: var(--sheet-weekend-bg); }
+
+  .day-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 19.5pt;
+    font-weight: 700;
+    color: var(--sheet-accent);
+    line-height: 1.05;
+    margin-top: auto;
+    margin-bottom: auto;
+  }
+  .cal-cell.other-month .day-num {
+    opacity: 0.25;
+    font-size: 13pt;
+    font-weight: 600;
+  }
+
+  .day-note {
+    font-family: 'Caveat', cursive;
+    font-size: 9.2pt;
+    font-weight: 600;
+    color: var(--sheet-note-color);
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 9.5pt;
+    cursor: pointer;
+  }
+  .day-note:hover {
+    text-decoration: underline dotted;
+  }
+
+  /* Режим печати */
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  @media print {
+    body {
+      background: #fff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    #gateScreen, .topbar, .controls {
+      display: none !important;
+    }
+    #appWrap {
+      display: block !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      max-width: none !important;
+    }
+    .workspace {
+      display: block !important;
+    }
+    .preview-stage {
+      background: transparent !important;
+      padding: 0 !important;
+      border: none !important;
+      overflow: visible !important;
+    }
+    .sheet-scaler {
+      width: 210mm !important;
+      height: 297mm !important;
+    }
+    .a4-sheet {
+      box-shadow: none !important;
+      margin: 0 !important;
+      transform: none !important;
+      width: 210mm !important;
+      height: 297mm !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Экран-заглушка, если страницу открыли по прямой ссылке без перехода из чек-листа -->
+<div id="gateScreen" style="display:none;">
+  <h2>Призовой бонус для участников марафона,</h2>
+  <p>выполнивших не менее <b>N</b> заданий.</p>
+  <a href="checklist.html" class="btn-primary">← Вернуться в чек-лист</a>
+</div>
+
+<!-- Основной конструктор -->
+<div id="appWrap">
+  <div class="topbar">
+    <h1>🗓️ Конструктор марафонского календаря</h1>
+    <div class="badge" id="userBadge">Участник марафона</div>
+  </div>
+
+  <div class="workspace">
+    <!-- Левая колонка: управление -->
+    <aside class="controls">
+      <div class="ctrl-group">
+        <span class="ctrl-label">1. Месяц и год</span>
+        <div class="ctrl-row">
+          <select id="monthSelect">
+            <option value="0">Январь</option>
+            <option value="1">Февраль</option>
+            <option value="2">Март</option>
+            <option value="3">Апрель</option>
+            <option value="4">Май</option>
+            <option value="5">Июнь</option>
+            <option value="6">Июль</option>
+            <option value="7">Август</option>
+            <option value="8">Сентябрь</option>
+            <option value="9">Октябрь</option>
+            <option value="10">Ноябрь</option>
+            <option value="11">Декабрь</option>
+          </select>
+          <input type="number" id="yearInput" value="2027" min="2026" max="2035" style="max-width:92px;">
+        </div>
+        <div class="ctrl-row" style="margin-top:4px;">
+          <label class="hint-small" style="flex:none;">Палитра:</label>
+          <select id="themeSelect">
+            <option value="auto">По сезону месяца (авто)</option>
+            <optgroup label="❄️ Зима (холодные)">
+              <option value="0">Январь</option>
+              <option value="1">Февраль</option>
+              <option value="11">Декабрь</option>
+            </optgroup>
+            <optgroup label="🌱 Весна (кремовые)">
+              <option value="2">Март</option>
+              <option value="3">Апрель</option>
+              <option value="4">Май</option>
+            </optgroup>
+            <optgroup label="🌿 Лето (салатовые)">
+              <option value="5">Июнь</option>
+              <option value="6">Июль</option>
+              <option value="7">Август</option>
+            </optgroup>
+            <optgroup label="🍁 Осень (сочные бордовые)">
+              <option value="8">Сентябрь</option>
+              <option value="9">Октябрь</option>
+              <option value="10">Ноябрь</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-label">2. Картинка сверху (12 сюжетов)</span>
+        <div class="ctrl-row">
+          <button type="button" class="btn-ghost" id="uploadPhotoBtn" style="width:100%; font-weight:600;">📷 Загрузить своё фото</button>
+          <input type="file" id="photoFileInput" accept="image/*" style="display:none;">
+        </div>
+        <div class="hint-small" id="presetCaption">Январь</div>
+        <div class="preset-thumbs" id="presetThumbs"></div>
+
+        <div class="slider-row" style="margin-top:4px;">
+          <span>Масштаб</span>
+          <input type="range" id="zoomRange" min="100" max="220" value="100">
+          <span id="zoomVal">100%</span>
+        </div>
+        <div class="slider-row">
+          <span>Сдвиг ↕</span>
+          <input type="range" id="posYRange" min="-40" max="40" value="0">
+          <span id="posYVal">0</span>
+        </div>
+        <div class="slider-row">
+          <span>Сдвиг ↔</span>
+          <input type="range" id="posXRange" min="-40" max="40" value="0">
+          <span id="posXVal">0</span>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-label">3. Заголовок и подпись</span>
+        <input type="text" id="mottoInput" value="Марафонский календарь 2027" placeholder="Заголовок-девиз">
+        <input type="text" id="nickLineInput" placeholder="Именная подпись (ник в ЖЖ)">
+        <p class="hint-small">Оставьте подпись пустой, если не хотите печатать ник на листе.</p>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-label">4. Приписки в ячейках</span>
+        <select id="notesModeSelect">
+          <option value="marathon">Марафонские хешмобы по дням</option>
+          <option value="minimal">Только четверг и пятница</option>
+          <option value="none">Без приписок (чистая сетка)</option>
+        </select>
+        <p class="hint-highlight"><b>Подсказка:</b> можно кликнуть по приписке под любой датой прямо на листе, чтобы вписать свою памятку!</p>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-label">5. Поделиться в блоге</span>
+        <div class="share-row">
+          <button type="button" class="btn-share" id="downloadPngBtn">📸 Скачать PNG</button>
+          <button type="button" class="btn-share secondary" id="copyPngBtn">📋 В буфер (Ctrl+V)</button>
+        </div>
+        <div class="share-status" id="shareStatus"></div>
+        <p class="hint-small">Сохраните лист как картинку или скопируйте в буфер, чтобы сразу вставить в пост в ЖЖ.</p>
+      </div>
+
+      <button type="button" class="btn-print" id="printBtn">🖨️ Распечатать / Сохранить в PDF</button>
+      <p class="hint-small" style="text-align:center;">В окне печати выберите формат <b>A4</b>, поля — <b>Нет</b> (или по умолчанию).</p>
+    </aside>
+
+    <!-- Правая колонка: лист А4 -->
+    <div class="preview-stage" id="previewStage">
+      <div class="sheet-scaler" id="sheetScaler">
+        <div class="a4-sheet" id="a4Sheet">
+          <div class="photo-box">
+            <img id="sheetPhoto" alt="Иллюстрация календаря">
+          </div>
+
+          <div class="cal-card">
+            <div class="cal-head">
+              <div class="cal-motto" id="sheetMotto">Марафонский календарь 2027</div>
+              <div class="cal-month-row">
+                <span class="cal-ornament">❧</span>
+                <h2 class="cal-month-title" id="sheetMonthTitle">ЯНВАРЬ</h2>
+                <span class="cal-ornament">☙</span>
+              </div>
+              <div class="cal-nick-line" id="sheetNickLine"></div>
+            </div>
+
+            <div class="cal-grid-wrap">
+              <div class="cal-weekdays">
+                <div class="cal-wd">ПН</div>
+                <div class="cal-wd">ВТ</div>
+                <div class="cal-wd">СР</div>
+                <div class="cal-wd">ЧТ</div>
+                <div class="cal-wd">ПТ</div>
+                <div class="cal-wd wknd">СБ</div>
+                <div class="cal-wd wknd">ВС</div>
+              </div>
+              <div class="cal-days" id="calDaysGrid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   НАСТРОЙКИ ПАПКИ И НАБОРА ПРЕДУСТАНОВЛЕННЫХ КАРТИНОК
+   Чтобы сменить набор картинок на новый, достаточно поменять PRESET_FOLDER
+   (расширения .jpg / .png / .jpeg / .webp подбираются автоматически)
+   ============================================================ */
+const PRESET_FOLDER = './foxes/';
+const PRESET_EXTENSIONS = ['jpg', 'png', 'jpeg', 'webp'];
+
+const PRESET_IMAGES = [
+  { name: 'Январь', file: '01' },
+  { name: 'Февраль', file: '02' },
+  { name: 'Март', file: '03' },
+  { name: 'Апрель', file: '04' },
+  { name: 'Май', file: '05' },
+  { name: 'Июнь', file: '06' },
+  { name: 'Июль', file: '07' },
+  { name: 'Август', file: '08' },
+  { name: 'Сентябрь', file: '09' },
+  { name: 'Октябрь', file: '10' },
+  { name: 'Ноябрь', file: '11' },
+  { name: 'Декабрь', file: '12' }
+];
+
+/* ============================================================
+   НАСТРОЙКИ ДОСТУПА И ТЕМАТИЧЕСКИХ ПАЛИТР
+   ============================================================ */
+const MIN_TASKS_REQUIRED = 10; // минимальный порог выполненных заданий из чек-листа
+const PASS_STORAGE_KEY = '4eklis_prize_pass';
+const CHECKLIST_STORAGE_KEY = 'ljMarathonState_v1';
+
+const MONTHS_RU = [
+  'ЯНВАРЬ', 'ФЕВРАЛЬ', 'МАРТ', 'АПРЕЛЬ', 'МАЙ', 'ИЮНЬ',
+  'ИЮЛЬ', 'АВГУСТ', 'СЕНТЯБРЬ', 'ОКТЯБРЬ', 'НОЯБРЬ', 'ДЕКАБРЬ'
+];
+
+// 12 оттенков по сезонам: зима (холодные), весна (кремовые), лето (салатовые), осень (бордовые)
+const MONTH_THEMES = {
+  0:  { bg: '#F4F9FC', border: '#8BB2C9', accent: '#274E68', weekend: 'rgba(139,178,201,0.14)', line: '#D3E3ED', note: '#446E8A' }, // Январь — морозный ледяной
+  1:  { bg: '#F4F6FB', border: '#93A2C6', accent: '#2E3B63', weekend: 'rgba(147,162,198,0.14)', line: '#D6DDEC', note: '#4D5D8A' }, // Февраль — сизый сланцевый
+  11: { bg: '#F3F8F8', border: '#82B0B0', accent: '#234F52', weekend: 'rgba(130,176,176,0.14)', line: '#CFE2E2', note: '#3E6F73' }, // Декабрь — серебристо-хвойный
+
+  2:  { bg: '#FDF9F1', border: '#D4BE98', accent: '#6B522E', weekend: 'rgba(212,190,152,0.16)', line: '#EAE0CE', note: '#8A6D43' }, // Март — сливочный крем
+  3:  { bg: '#FCF7EF', border: '#D6B68E', accent: '#734B26', weekend: 'rgba(214,182,142,0.16)', line: '#ECDEC9', note: '#91643A' }, // Апрель — тёплый миндаль
+  4:  { bg: '#FDF8EE', border: '#CEB98A', accent: '#5E4E24', weekend: 'rgba(206,185,138,0.16)', line: '#E8DFC8', note: '#7D6A38' }, // Май — топлёное молоко
+
+  5:  { bg: '#F6FBF2', border: '#97C47E', accent: '#325922', weekend: 'rgba(151,196,126,0.15)', line: '#D8EAD0', note: '#4C7A39' }, // Июнь — молодой лист
+  6:  { bg: '#F8FCF1', border: '#A3C96B', accent: '#3B5C19', weekend: 'rgba(163,201,107,0.15)', line: '#DFECCB', note: '#567D2C' }, // Июль — свежий лайм
+  7:  { bg: '#F3FAF5', border: '#82BE96', accent: '#235436', weekend: 'rgba(130,190,150,0.15)', line: '#CEE6D6', note: '#3B7350' }, // Август — мята и трава
+
+  8:  { bg: '#FCF4F5', border: '#B85A68', accent: '#6E1E2B', weekend: 'rgba(184,90,104,0.13)', line: '#EAD0D4', note: '#8C3240' }, // Сентябрь — спелый гранат
+  9:  { bg: '#FBF3F4', border: '#A84858', accent: '#5E1623', weekend: 'rgba(168,72,88,0.14)', line: '#E6C8CD', note: '#7D2837' }, // Октябрь — глубокий бордо
+  10: { bg: '#F9F2F4', border: '#9E4B63', accent: '#54192C', weekend: 'rgba(158,75,99,0.14)', line: '#E2C9D1', note: '#732B40' }  // Ноябрь — пряный глинтвейн
+};
+
+// Приписки по дням недели (индекс 0 = ПН, 6 = ВС)
+const HASHTAGS_FULL = {
+  0: '#цветыпопонедельникам',
+  1: '#архитектураповторникам',
+  2: '#танцыпосредам',
+  3: '#птицыпочетвергам',
+  4: '#пятничныекотики',
+  5: '#субботниепёсики',
+  6: '#веловоскресенье'
+};
+const HASHTAGS_MINIMAL = {
+  3: '#птицыпочетвергам',
+  4: '#пятничныекотики'
+};
+
+let customNotes = {}; // пользовательские правки для конкретных ячеек: "YYYY-M-D": "текст"
+let manualPhotoOverride = false; // если загрузили своё фото или выбрали картинку вручную
+
+/* ============================================================
+   ЗАГРУЗКА КАРТИНКИ С АВТОПОДБОРОМ РАСШИРЕНИЯ (.jpg / .png / ...)
+   ============================================================ */
+function resolvePresetBasePath(item) {
+  const raw = (item.file || item.url || '').trim();
+  if (/^(https?:|data:|blob:|\.?\/)/i.test(raw)) {
+    return raw;
+  }
+  const folder = PRESET_FOLDER.endsWith('/') ? PRESET_FOLDER : PRESET_FOLDER + '/';
+  return folder + raw;
+}
+
+function loadImageWithFallback(imgEl, basePath) {
+  // Если расширение уже указано или это data/blob URL — ставим напрямую
+  if (/^(data:|blob:)/i.test(basePath) || /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(basePath)) {
+    imgEl.onerror = null;
+    imgEl.src = basePath;
+    return;
+  }
+
+  let extIdx = 0;
+  imgEl.onerror = () => {
+    extIdx++;
+    if (extIdx < PRESET_EXTENSIONS.length) {
+      imgEl.src = `${basePath}.${PRESET_EXTENSIONS[extIdx]}`;
+    } else {
+      imgEl.onerror = null;
+    }
+  };
+  imgEl.src = `${basePath}.${PRESET_EXTENSIONS[0]}`;
+}
+
+/* ============================================================
+   ПРОВЕРКА ПРОПУСКА ИЗ ЧЕК-ЛИСТА
+   ============================================================ */
+function checkAccess() {
+  try {
+    const passRaw = sessionStorage.getItem(PASS_STORAGE_KEY);
+    if (passRaw) {
+      const pass = JSON.parse(passRaw);
+      if (pass && Number(pass.count) >= MIN_TASKS_REQUIRED) {
+        return { ok: true, nick: pass.nick || '', count: Number(pass.count) };
+      }
+    }
+  } catch (e) {}
+
+  try {
+    const raw = localStorage.getItem(CHECKLIST_STORAGE_KEY);
+    if (raw) {
+      const st = JSON.parse(raw);
+      if (st && st.progress && st.progress.tasks) {
+        let validLinks = 0;
+        Object.values(st.progress.tasks).forEach(t => {
+          if (t && Array.isArray(t.links)) {
+            validLinks += t.links.filter(v => /^https?:\/\/[^\s]+\.[^\s]+/i.test((v || '').trim())).length;
+          }
+        });
+        if (validLinks >= MIN_TASKS_REQUIRED) {
+          return { ok: true, nick: (st.settings && st.settings.nick) || '', count: validLinks };
+        }
+      }
+    }
+  } catch (e) {}
+
+  return { ok: false };
+}
+
+/* ============================================================
+   ОТРИСОВКА И УПРАВЛЕНИЕ КАЛЕНДАРЁМ
+   ============================================================ */
+function applyTheme(monthIdx) {
+  const sel = document.getElementById('themeSelect').value;
+  const idx = sel === 'auto' ? monthIdx : Number(sel);
+  const t = MONTH_THEMES[idx] || MONTH_THEMES[0];
+  const root = document.documentElement.style;
+  root.setProperty('--sheet-bg', t.bg);
+  root.setProperty('--sheet-border', t.border);
+  root.setProperty('--sheet-accent', t.accent);
+  root.setProperty('--sheet-weekend-bg', t.weekend);
+  root.setProperty('--sheet-cell-line', t.line);
+  root.setProperty('--sheet-note-color', t.note);
+}
+
+function selectPresetByIndex(idx, markManual = false) {
+  const safeIdx = ((idx % PRESET_IMAGES.length) + PRESET_IMAGES.length) % PRESET_IMAGES.length;
+  const item = PRESET_IMAGES[safeIdx];
+  document.querySelectorAll('.thumb-btn').forEach((b, i) => {
+    b.classList.toggle('active', i === safeIdx);
+  });
+  loadImageWithFallback(document.getElementById('sheetPhoto'), resolvePresetBasePath(item));
+  document.getElementById('presetCaption').textContent = item.name;
+  document.getElementById('zoomRange').value = 100;
+  document.getElementById('posXRange').value = 0;
+  document.getElementById('posYRange').value = 0;
+  manualPhotoOverride = markManual;
+  updatePhotoTransform();
+}
+
+function getDefaultNote(year, month, day, dowMon0) {
+  const key = `${year}-${month}-${day}`;
+  if (Object.prototype.hasOwnProperty.call(customNotes, key)) {
+    return customNotes[key];
+  }
+  const mode = document.getElementById('notesModeSelect').value;
+  if (mode === 'none') return '';
+  if (mode === 'minimal') return HASHTAGS_MINIMAL[dowMon0] || '';
+  return HASHTAGS_FULL[dowMon0] || '';
+}
+
+function renderCalendar() {
+  const month = Number(document.getElementById('monthSelect').value);
+  const year = Number(document.getElementById('yearInput').value) || 2027;
+
+  applyTheme(month);
+
+  document.getElementById('sheetMonthTitle').textContent = MONTHS_RU[month];
+  document.getElementById('sheetMotto').textContent = document.getElementById('mottoInput').value.trim() || 'Марафонский календарь';
+
+  const nickVal = document.getElementById('nickLineInput').value.trim();
+  const nickEl = document.getElementById('sheetNickLine');
+  nickEl.textContent = nickVal ? `Участник: ${nickVal}` : '';
+  nickEl.style.display = nickVal ? 'block' : 'none';
+
+  const firstDay = new Date(year, month, 1);
+  const startOffset = (firstDay.getDay() + 6) % 7;
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const prevMonthDays = new Date(year, month, 0).getDate();
+
+  const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+  const grid = document.getElementById('calDaysGrid');
+  grid.innerHTML = '';
+
+  for (let i = 0; i < totalCells; i++) {
+    const dow = i % 7;
+    const isWknd = dow === 5 || dow === 6;
+    const cell = document.createElement('div');
+    cell.className = 'cal-cell' + (isWknd ? ' wknd' : '');
+
+    if (i < startOffset) {
+      const prevNum = prevMonthDays - startOffset + i + 1;
+      cell.classList.add('other-month', 'empty');
+      cell.innerHTML = `<div class="day-num">${prevNum}</div><div class="day-note"></div>`;
+    } else if (i >= startOffset + daysInMonth) {
+      const nextNum = i - (startOffset + daysInMonth) + 1;
+      cell.classList.add('other-month', 'empty');
+      cell.innerHTML = `<div class="day-num">${nextNum}</div><div class="day-note"></div>`;
+    } else {
+      const day = i - startOffset + 1;
+      const noteText = getDefaultNote(year, month, day, dow);
+
+      const numDiv = document.createElement('div');
+      numDiv.className = 'day-num';
+      numDiv.textContent = day;
+
+      const noteDiv = document.createElement('div');
+      noteDiv.className = 'day-note';
+      noteDiv.textContent = noteText;
+      noteDiv.title = 'Нажмите, чтобы изменить или убрать приписку для этого числа';
+      noteDiv.addEventListener('click', () => {
+        const next = prompt(`Приписка для ${day} ${MONTHS_RU[month].toLowerCase()} (оставьте пустым, чтобы убрать):`, noteDiv.textContent);
+        if (next !== null) {
+          customNotes[`${year}-${month}-${day}`] = next.trim();
+          renderCalendar();
+        }
+      });
+
+      cell.appendChild(numDiv);
+      cell.appendChild(noteDiv);
+    }
+
+    grid.appendChild(cell);
+  }
+}
+
+function updatePhotoTransform() {
+  const zoom = Number(document.getElementById('zoomRange').value);
+  const posX = Number(document.getElementById('posXRange').value);
+  const posY = Number(document.getElementById('posYRange').value);
+
+  document.getElementById('zoomVal').textContent = zoom + '%';
+  document.getElementById('posXVal').textContent = posX;
+  document.getElementById('posYVal').textContent = posY;
+
+  const img = document.getElementById('sheetPhoto');
+  img.style.transform = `translate(calc(-50% + ${posX}%), calc(-50% + ${posY}%)) scale(${zoom / 100})`;
+}
+
+/* Автоматическое вписывание листа A4 в ширину мобильного экрана без горизонтальной прокрутки */
+function fitSheetToViewport() {
+  const stage = document.getElementById('previewStage');
+  const scaler = document.getElementById('sheetScaler');
+  const sheet = document.getElementById('a4Sheet');
+  if (!stage || !scaler || !sheet) return;
+
+  // Сбрасываем масштаб, чтобы измерить реальные размеры A4 в пикселях
+  sheet.style.transform = 'none';
+  scaler.style.width = '';
+  scaler.style.height = '';
+
+  const stageStyle = getComputedStyle(stage);
+  const availWidth = stage.clientWidth - parseFloat(stageStyle.paddingLeft) - parseFloat(stageStyle.paddingRight);
+  const naturalWidth = sheet.offsetWidth;
+  const naturalHeight = sheet.offsetHeight;
+
+  if (availWidth > 0 && naturalWidth > availWidth) {
+    const scale = availWidth / naturalWidth;
+    sheet.style.transform = `scale(${scale})`;
+    scaler.style.width = `${naturalWidth * scale}px`;
+    scaler.style.height = `${naturalHeight * scale}px`;
+  }
+}
+
+function initPresets() {
+  const wrap = document.getElementById('presetThumbs');
+  wrap.innerHTML = '';
+
+  PRESET_IMAGES.forEach((item, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'thumb-btn' + (idx === 0 ? ' active' : '');
+    btn.title = item.name;
+
+    const thumbImg = document.createElement('img');
+    thumbImg.alt = item.name;
+    loadImageWithFallback(thumbImg, resolvePresetBasePath(item));
+
+    btn.appendChild(thumbImg);
+    btn.addEventListener('click', () => selectPresetByIndex(idx, true));
+    wrap.appendChild(btn);
+  });
+
+  selectPresetByIndex(0, false);
+}
+
+/* ============================================================
+   ЗАПУСК
+   ============================================================ */
+(function init() {
+  const access = checkAccess();
+  if (!access.ok) {
+    document.getElementById('gateScreen').style.display = 'block';
+    return;
+  }
+
+  document.getElementById('appWrap').style.display = 'block';
+  const badgeText = access.nick
+    ? `🦊 ${access.nick} • выполнено заданий: ${access.count}`
+    : `🦊 Участник марафона • выполнено заданий: ${access.count}`;
+  document.getElementById('userBadge').textContent = badgeText;
+  document.getElementById('nickLineInput').value = access.nick || '';
+
+  initPresets();
+
+  document.getElementById('monthSelect').addEventListener('change', () => {
+    if (!manualPhotoOverride) {
+      selectPresetByIndex(Number(document.getElementById('monthSelect').value), false);
+    }
+    renderCalendar();
+  });
+
+  ['yearInput', 'themeSelect', 'mottoInput', 'nickLineInput', 'notesModeSelect'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderCalendar);
+    document.getElementById(id).addEventListener('change', renderCalendar);
+  });
+
+  ['zoomRange', 'posXRange', 'posYRange'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updatePhotoTransform);
+  });
+
+  document.getElementById('uploadPhotoBtn').addEventListener('click', () => {
+    document.getElementById('photoFileInput').click();
+  });
+  document.getElementById('photoFileInput').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      document.querySelectorAll('.thumb-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('presetCaption').textContent = 'Своё загруженное фото';
+      const sheetImg = document.getElementById('sheetPhoto');
+      sheetImg.onerror = null;
+      sheetImg.src = ev.target.result;
+      document.getElementById('zoomRange').value = 100;
+      document.getElementById('posXRange').value = 0;
+      document.getElementById('posYRange').value = 0;
+      manualPhotoOverride = true;
+      updatePhotoTransform();
+    };
+    reader.readAsDataURL(file);
+  });
+
+  /* Снимок листа A4 в PNG (для скачивания или вставки через Ctrl+V) */
+  const statusEl = document.getElementById('shareStatus');
+  function setStatus(msg) {
+    statusEl.textContent = msg;
+    if (msg) {
+      clearTimeout(statusEl._t);
+      statusEl._t = setTimeout(() => { statusEl.textContent = ''; }, 5000);
+    }
+  }
+
+  async function captureSheetBlob() {
+    const sheet = document.getElementById('a4Sheet');
+    if (typeof htmlToImage !== 'undefined') {
+      // Временно снимаем CSS-масштабирование мобильного экрана, чтобы PNG сохранился в полном качестве A4
+      const prevTransform = sheet.style.transform;
+      sheet.style.transform = 'none';
+      try {
+        const blob = await htmlToImage.toBlob(sheet, {
+          pixelRatio: 2,
+          cacheBust: true
+        });
+        if (blob) return blob;
+      } finally {
+        sheet.style.transform = prevTransform;
+      }
+    }
+    throw new Error('Не удалось создать снимок');
+  }
+
+  document.getElementById('downloadPngBtn').addEventListener('click', async () => {
+    setStatus('Готовим картинку...');
+    try {
+      const blob = await captureSheetBlob();
+      const monthIdx = Number(document.getElementById('monthSelect').value);
+      const year = Number(document.getElementById('yearInput').value) || 2027;
+      const slug = PRESET_IMAGES[monthIdx] ? PRESET_IMAGES[monthIdx].file : String(monthIdx + 1).padStart(2, '0');
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kalendar-${slug}-${year}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      setStatus('✓ Картинка сохранена!');
+    } catch (err) {
+      setStatus('Не вышло: ' + (err && err.message ? err.message : 'ошибка'));
+    }
+  });
+
+  document.getElementById('copyPngBtn').addEventListener('click', async () => {
+    setStatus('Копируем в буфер...');
+    try {
+      const blob = await captureSheetBlob();
+      if (navigator.clipboard && window.ClipboardItem) {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        setStatus('✓ Скопировано! Жмите Ctrl+V в блоге');
+      } else {
+        setStatus('Буфер картинок недоступен — нажмите «Скачать PNG»');
+      }
+    } catch (err) {
+      setStatus('Буфер заблокирован — нажмите «Скачать PNG»');
+    }
+  });
+
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+  window.addEventListener('resize', fitSheetToViewport);
+  renderCalendar();
+  fitSheetToViewport();
+})();
+</script>
+</body>
+</html>
